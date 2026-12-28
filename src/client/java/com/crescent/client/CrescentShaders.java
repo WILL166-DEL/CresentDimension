@@ -7,6 +7,9 @@ import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.renderpearl.api.pipeline.ColorTargetState;
+import com.mojang.renderpearl.api.pipeline.CompareOp;
+import com.mojang.renderpearl.api.pipeline.DepthStencilState;
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
@@ -15,6 +18,7 @@ import net.minecraft.client.renderer.BindGroupLayouts;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.effect.MobEffects;
 
 /** The living sky (aurora, nebula, ringed moon) and the moonlight bloom, both drawn by the mod's own shaders. */
 public final class CrescentShaders {
@@ -28,6 +32,9 @@ public final class CrescentShaders {
 			.withFragmentShader(CrescentMod.id("core/crescent_sky"))
 			.withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR)
 			.withPrimitiveTopology(PrimitiveTopology.QUADS)
+			.withColorTargetState(ColorTargetState.DEFAULT)
+			// The game uses reversed depth, so "greater" means closer: land and clouds stay in front of the sky.
+			.withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false))
 			.withCull(false)
 			.build();
 	private static final RenderType SKY = RenderType.create("crescent_sky", RenderSetup.nonOitBuilder(SKY_PIPELINE).createRenderSetup());
@@ -50,7 +57,10 @@ public final class CrescentShaders {
 	}
 
 	private static void sky(LevelSubmitContext context) {
-		if (!here(Minecraft.getInstance())) return;
+		Minecraft client = Minecraft.getInstance();
+		if (!here(client)) return;
+		// Blindness and darkness should hide the sky too.
+		if (client.player != null && (client.player.hasEffect(MobEffects.BLINDNESS) || client.player.hasEffect(MobEffects.DARKNESS))) return;
 		float r = context.levelState().cameraRenderState.depthFar * 0.55f;
 		PoseStack pose = context.poseStack();
 		context.submitNodeCollector().submitCustomGeometry(pose, SKY, (entry, buffer) -> {

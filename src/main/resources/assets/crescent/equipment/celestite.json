@@ -1,3 +1,19 @@
 {
- "layers": {}
+ "layers": {
+  "humanoid": [
+   {
+    "texture": "crescent:celestite"
+   }
+  ],
+  "humanoid_baby": [
+   {
+    "texture": "crescent:celestite"
+   }
+  ],
+  "humanoid_leggings": [
+   {
+    "texture": "crescent:celestite"
+   }
+  ]
+ }
 }
