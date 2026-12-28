@@ -1,0 +1,9 @@
+{
+ "type": "minecraft:smithing_transform",
+ "template": "crescent:axolotl_upgrade_smithing_template",
+ "base": "minecraft:bow",
+ "addition": "crescent:axolotl_ingot",
+ "result": {
+  "id": "crescent:bubble_stream_bow"
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  " IP",
+  "E P",
+  " IP"
+ ],
+ "key": {
+  "I": "crescent:crystalline_ingot",
+  "E": "crescent:eclipse_core",
+  "P": "crescent:phase_silk"
+ },
+ "result": {
+  "id": "crescent:lunar_phase_bow",
+  "count": 1
+ }
+}

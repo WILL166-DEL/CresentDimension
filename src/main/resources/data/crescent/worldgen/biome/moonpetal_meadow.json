@@ -1,0 +1,52 @@
+{
+ "attributes": {
+  "minecraft:visual/sky_color": "#241a66",
+  "minecraft:visual/fog_color": "#54439e",
+  "minecraft:visual/water_fog_color": "#1470b8",
+  "minecraft:visual/ambient_particles": {
+   "argument": [
+    {
+     "particle": {
+      "type": "minecraft:firefly"
+     },
+     "probability": 0.002
+    }
+   ],
+   "modifier": "append"
+  }
+ },
+ "carvers": [
+  "minecraft:cave"
+ ],
+ "downfall": 0.4,
+ "effects": {
+  "water_color": "#38b6e8"
+ },
+ "features": [
+  [],
+  [],
+  [],
+  [],
+  [
+   "crescent:moon_shrine"
+  ],
+  [],
+  [
+   "crescent:crystalline_ore_crescent",
+   "crescent:axolotl_geode_ore",
+   "crescent:eclipse_ore",
+   "crescent:celestite_ore"
+  ],
+  [],
+  [],
+  [
+   "crescent:lunar_tree_sparse",
+   "crescent:moonpetals",
+   "crescent:starblooms",
+   "crescent:crescent_grass_patch"
+  ],
+  []
+ ],
+ "has_precipitation": false,
+ "temperature": 0.5
+}

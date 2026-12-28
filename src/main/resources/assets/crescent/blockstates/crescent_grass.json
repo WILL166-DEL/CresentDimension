@@ -1,0 +1,21 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "crescent:block/crescent_grass"
+   },
+   {
+    "model": "crescent:block/crescent_grass",
+    "y": 90
+   },
+   {
+    "model": "crescent:block/crescent_grass",
+    "y": 180
+   },
+   {
+    "model": "crescent:block/crescent_grass",
+    "y": 270
+   }
+  ]
+ }
+}

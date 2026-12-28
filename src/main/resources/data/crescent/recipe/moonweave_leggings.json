@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "MPM",
+  "M M",
+  "M M"
+ ],
+ "key": {
+  "M": "crescent:shimmering_fleece",
+  "P": "crescent:shadow_pelt"
+ },
+ "result": {
+  "id": "crescent:moonweave_leggings",
+  "count": 1
+ }
+}

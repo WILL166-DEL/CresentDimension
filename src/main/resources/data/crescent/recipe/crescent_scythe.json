@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "ICC",
+  " S ",
+  " S "
+ ],
+ "key": {
+  "I": "crescent:crystalline_ingot",
+  "C": "crescent:crescent_shard",
+  "S": "minecraft:stick"
+ },
+ "result": {
+  "id": "crescent:crescent_scythe",
+  "count": 1
+ }
+}

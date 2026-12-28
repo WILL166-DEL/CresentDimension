@@ -1,0 +1,43 @@
+package com.crescent.client;
+
+import com.crescent.CrescentMod;
+import com.crescent.ModEntities;
+import com.mojang.blaze3d.platform.InputConstants;
+import java.util.Map;
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingContext;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.model.geom.ModelLayerLocation;
+import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.network.chat.Component;
+
+public class CrescentClient implements ClientModInitializer {
+	private static final Map<String, Float> SHADOWS = Map.of("moon_grazer", 0.7f, "lunar_moth", 0.3f, "glimmer_fin", 0.2f, "pebble_shell", 0.6f,
+			"crescent_wisp", 0f, "eclipse_stag", 0.6f, "dusk_kin", 0.45f, "spore_hulk", 1.1f, "rift_weaver", 1f, "crescent_warden", 1.3f);
+
+	public static ModelLayerLocation layer(String name) { return new ModelLayerLocation(CrescentMod.id(name), "main"); }
+
+	@Override
+	public void onInitializeClient() {
+		ModEntities.ALL.forEach((name, type) -> {
+			ModelLayerRegistry.registerModelLayer(layer(name), () -> ModelData.mob(name));
+			EntityRenderers.register(type, context -> new CrescentRenderer<>(context, name, SHADOWS.getOrDefault(name, 0.5f)));
+		});
+		CrescentArmor.register();
+		CrescentShaders.register();
+
+		KeyMapping.Category category = KeyMapping.Category.register(CrescentMod.id("main"));
+		KeyMapping toggle = KeyMappingHelper.registerKeyMapping(
+				new KeyMapping("key.crescent.shaders", InputConstants.Type.KEYBOARD, InputConstants.KEY_K, category), KeyMappingContext.IN_GAME);
+		ClientTickEvents.END_CLIENT_TICK.register(client -> {
+			while (toggle.consumeClick()) {
+				CrescentShaders.enabled = !CrescentShaders.enabled;
+				if (client.player != null) client.player.sendOverlayMessage(Component.literal("Moonlight shader " + (CrescentShaders.enabled ? "on" : "off")));
+			}
+			CrescentShaders.tick(client);
+		});
+	}
+}

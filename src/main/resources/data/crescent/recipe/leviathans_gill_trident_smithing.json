@@ -1,0 +1,9 @@
+{
+ "type": "minecraft:smithing_transform",
+ "template": "crescent:axolotl_upgrade_smithing_template",
+ "base": "minecraft:trident",
+ "addition": "crescent:axolotl_ingot",
+ "result": {
+  "id": "crescent:leviathans_gill_trident"
+ }
+}

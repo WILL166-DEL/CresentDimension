@@ -1,0 +1,21 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "crescent:block/starbloom"
+   },
+   {
+    "model": "crescent:block/starbloom",
+    "y": 90
+   },
+   {
+    "model": "crescent:block/starbloom",
+    "y": 180
+   },
+   {
+    "model": "crescent:block/starbloom",
+    "y": 270
+   }
+  ]
+ }
+}

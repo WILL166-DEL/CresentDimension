@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=y": {
+   "model": "crescent:block/lunar_log"
+  },
+  "axis=x": {
+   "model": "crescent:block/lunar_log_h",
+   "x": 90,
+   "y": 90
+  },
+  "axis=z": {
+   "model": "crescent:block/lunar_log_h",
+   "x": 90
+  }
+ }
+}

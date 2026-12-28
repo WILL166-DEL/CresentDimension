@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "DCD",
+  " I ",
+  " I "
+ ],
+ "key": {
+  "D": "crescent:crescent_dust",
+  "C": "crescent:lunar_crystal",
+  "I": "crescent:celestite_ingot"
+ },
+ "result": {
+  "id": "crescent:starcaller_staff",
+  "count": 1
+ }
+}

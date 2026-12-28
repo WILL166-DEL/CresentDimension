@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "crescent:celestite_block"
+ ],
+ "result": {
+  "id": "crescent:celestite_ingot",
+  "count": 9
+ }
+}

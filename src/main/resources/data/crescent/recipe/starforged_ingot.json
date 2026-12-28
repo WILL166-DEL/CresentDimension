@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "crescent:crystalline_ingot",
+  "crescent:celestite_ingot",
+  "crescent:eclipse_ingot",
+  "crescent:axolotl_ingot",
+  "crescent:eclipse_core",
+  "crescent:crescent_dust",
+  "crescent:crescent_dust"
+ ],
+ "result": {
+  "id": "crescent:starforged_ingot",
+  "count": 2
+ }
+}

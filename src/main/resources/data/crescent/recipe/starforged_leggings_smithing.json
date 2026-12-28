@@ -1,0 +1,9 @@
+{
+ "type": "minecraft:smithing_transform",
+ "template": "crescent:starforged_upgrade_smithing_template",
+ "base": "crescent:axolotl_leggings",
+ "addition": "crescent:starforged_ingot",
+ "result": {
+  "id": "crescent:starforged_leggings"
+ }
+}

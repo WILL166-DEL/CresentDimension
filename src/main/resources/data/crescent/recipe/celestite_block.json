@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "III",
+  "III",
+  "III"
+ ],
+ "key": {
+  "I": "crescent:celestite_ingot"
+ },
+ "result": {
+  "id": "crescent:celestite_block",
+  "count": 1
+ }
+}

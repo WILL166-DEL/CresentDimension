@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:spike",
+ "can_place_on": {
+  "type": "minecraft:matching_blocks",
+  "blocks": [
+   "crescent:pale_regolith",
+   "crescent:moonlit_turf",
+   "crescent:umbral_slate"
+  ]
+ },
+ "can_replace": {
+  "type": "minecraft:any_of",
+  "predicates": [
+   {
+    "type": "minecraft:matching_block_tag",
+    "tag": "minecraft:air"
+   },
+   {
+    "type": "minecraft:matching_blocks",
+    "blocks": [
+     "crescent:pale_regolith",
+     "crescent:moonlit_turf",
+     "crescent:umbral_slate"
+    ]
+   }
+  ]
+ },
+ "state": "crescent:crystalline_block"
+}

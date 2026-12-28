@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "III",
+  "III",
+  "III"
+ ],
+ "key": {
+  "I": "crescent:eclipse_ingot"
+ },
+ "result": {
+  "id": "crescent:eclipse_block",
+  "count": 1
+ }
+}

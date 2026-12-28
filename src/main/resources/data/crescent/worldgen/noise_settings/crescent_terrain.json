@@ -1,0 +1,22 @@
+{
+ "default_fluid": "minecraft:water",
+ "disable_mob_generation": false,
+ "legacy_random_source": false,
+ "material_rule": "crescent:crescent",
+ "noise": {
+  "height": 256,
+  "min_y": 0
+ },
+ "noise_router": {
+  "chunk_surface_level": 0.0,
+  "continents": 0.0,
+  "depth": 0.0,
+  "erosion": 0.0,
+  "ridges": 0.0,
+  "final_density": "crescent:final_density",
+  "temperature": "crescent:temperature",
+  "vegetation": "crescent:vegetation"
+ },
+ "sea_level": 54,
+ "spawn_target": []
+}

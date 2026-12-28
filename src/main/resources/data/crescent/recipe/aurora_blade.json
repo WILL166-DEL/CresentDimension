@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "L",
+  "I",
+  "P"
+ ],
+ "key": {
+  "L": "crescent:lunar_crystal",
+  "I": "crescent:starforged_ingot",
+  "P": "crescent:phase_silk"
+ },
+ "result": {
+  "id": "crescent:aurora_blade",
+  "count": 1
+ }
+}

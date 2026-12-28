@@ -1,0 +1,21 @@
+{
+	"schemaVersion": 1,
+	"id": "crescent",
+	"version": "${version}",
+	"name": "Crescent Dimension",
+	"description": "A moonlit fourth dimension with its own sky shader, 4 biomes, 11 animated creatures, a boss, 5 armor sets and 16 weapons.",
+	"authors": ["WILL166-DEL"],
+	"license": "All-Rights-Reserved",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["com.crescent.CrescentMod"],
+		"client": ["com.crescent.client.CrescentClient"]
+	},
+	"mixins": [{ "config": "crescent.client.mixins.json", "environment": "client" }],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

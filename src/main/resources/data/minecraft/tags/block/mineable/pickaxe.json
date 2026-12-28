@@ -1,0 +1,16 @@
+{
+ "values": [
+  "crescent:crystalline_block",
+  "crescent:celestite_block",
+  "crescent:eclipse_block",
+  "crescent:starforged_block",
+  "crescent:crystalline_ore",
+  "crescent:axolotl_geode_ore",
+  "crescent:celestite_ore",
+  "crescent:eclipse_ore",
+  "crescent:umbral_slate",
+  "crescent:umbral_bricks",
+  "crescent:lunar_crystal",
+  "crescent:moon_lantern"
+ ]
+}

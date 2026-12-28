@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "crescent:starforged_block"
+ ],
+ "result": {
+  "id": "crescent:starforged_ingot",
+  "count": 9
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  " IE",
+  " SI",
+  "S  "
+ ],
+ "key": {
+  "I": "crescent:eclipse_ingot",
+  "E": "crescent:eclipse_core",
+  "S": "minecraft:stick"
+ },
+ "result": {
+  "id": "crescent:eclipse_glaive",
+  "count": 1
+ }
+}

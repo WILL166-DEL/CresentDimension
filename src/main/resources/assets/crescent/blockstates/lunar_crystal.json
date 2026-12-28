@@ -1,0 +1,21 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "crescent:block/lunar_crystal"
+   },
+   {
+    "model": "crescent:block/lunar_crystal",
+    "y": 90
+   },
+   {
+    "model": "crescent:block/lunar_crystal",
+    "y": 180
+   },
+   {
+    "model": "crescent:block/lunar_crystal",
+    "y": 270
+   }
+  ]
+ }
+}

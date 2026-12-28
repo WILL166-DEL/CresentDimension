@@ -1,0 +1,11 @@
+{
+ "variants": {
+  "axis=x": {
+   "model": "crescent:block/crescent_portal"
+  },
+  "axis=z": {
+   "model": "crescent:block/crescent_portal",
+   "y": 90
+  }
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "crescent:block/moonpetal"
+   },
+   {
+    "model": "crescent:block/moonpetal",
+    "y": 90
+   },
+   {
+    "model": "crescent:block/moonpetal",
+    "y": 180
+   },
+   {
+    "model": "crescent:block/moonpetal",
+    "y": 270
+   }
+  ]
+ }
+}

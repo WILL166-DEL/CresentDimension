@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "II",
+  "II"
+ ],
+ "key": {
+  "I": "crescent:crystalline_ingot"
+ },
+ "result": {
+  "id": "crescent:crystalline_block",
+  "count": 1
+ }
+}

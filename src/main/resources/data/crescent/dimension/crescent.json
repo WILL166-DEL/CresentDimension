@@ -1,0 +1,60 @@
+{
+ "type": "crescent:crescent",
+ "generator": {
+  "type": "minecraft:noise",
+  "settings": "crescent:crescent_terrain",
+  "biome_source": {
+   "type": "minecraft:multi_noise",
+   "biomes": [
+    {
+     "biome": "crescent:crystal_wilds",
+     "parameters": {
+      "temperature": -0.35,
+      "humidity": -0.35,
+      "continentalness": 0.0,
+      "erosion": 0.0,
+      "weirdness": 0.0,
+      "depth": 0.0,
+      "offset": 0.0
+     }
+    },
+    {
+     "biome": "crescent:moonpetal_meadow",
+     "parameters": {
+      "temperature": 0.35,
+      "humidity": -0.35,
+      "continentalness": 0.0,
+      "erosion": 0.0,
+      "weirdness": 0.0,
+      "depth": 0.0,
+      "offset": 0.0
+     }
+    },
+    {
+     "biome": "crescent:lunar_grove",
+     "parameters": {
+      "temperature": 0.35,
+      "humidity": 0.35,
+      "continentalness": 0.0,
+      "erosion": 0.0,
+      "weirdness": 0.0,
+      "depth": 0.0,
+      "offset": 0.0
+     }
+    },
+    {
+     "biome": "crescent:umbral_barrens",
+     "parameters": {
+      "temperature": -0.35,
+      "humidity": 0.35,
+      "continentalness": 0.0,
+      "erosion": 0.0,
+      "weirdness": 0.0,
+      "depth": 0.0,
+      "offset": 0.0
+     }
+    }
+   ]
+  }
+ }
+}

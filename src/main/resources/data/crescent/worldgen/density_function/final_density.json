@@ -1,0 +1,117 @@
+{
+ "type": "minecraft:upscale",
+ "input": {
+  "type": "minecraft:max",
+  "left": {
+   "type": "minecraft:add",
+   "left": {
+    "type": "minecraft:add",
+    "left": {
+     "type": "minecraft:gradient",
+     "axis": "y",
+     "from_coordinate": -24,
+     "from_value": 2.2,
+     "to_coordinate": 152,
+     "to_value": -2.2
+    },
+    "right": {
+     "type": "minecraft:mul",
+     "left": {
+      "type": "minecraft:noise",
+      "noise": "crescent:hills",
+      "xz_scale": 0.9,
+      "y_scale": 0.0
+     },
+     "right": 0.62
+    }
+   },
+   "right": {
+    "type": "minecraft:add",
+    "left": {
+     "type": "minecraft:mul",
+     "left": {
+      "type": "minecraft:mul",
+      "left": {
+       "type": "minecraft:max",
+       "left": {
+        "type": "minecraft:sub",
+        "left": 0.32,
+        "right": {
+         "type": "minecraft:abs",
+         "input": {
+          "type": "minecraft:noise",
+          "noise": "crescent:ridge",
+          "xz_scale": 0.7,
+          "y_scale": 0.0
+         }
+        }
+       },
+       "right": 0.0
+      },
+      "right": {
+       "type": "minecraft:max",
+       "left": {
+        "type": "minecraft:noise",
+        "noise": "crescent:hills",
+        "xz_scale": 0.5,
+        "y_scale": 0.0
+       },
+       "right": 0.0
+      }
+     },
+     "right": 3.4
+    },
+    "right": {
+     "type": "minecraft:mul",
+     "left": {
+      "type": "minecraft:noise",
+      "noise": "crescent:detail",
+      "xz_scale": 0.8,
+      "y_scale": 1.1
+     },
+     "right": 0.28
+    }
+   }
+  },
+  "right": {
+   "type": "minecraft:add",
+   "left": {
+    "type": "minecraft:mul",
+    "left": {
+     "type": "minecraft:abs",
+     "input": {
+      "type": "minecraft:gradient",
+      "axis": "y",
+      "from_coordinate": 118,
+      "from_value": -1.0,
+      "to_coordinate": 206,
+      "to_value": 1.0
+     }
+    },
+    "right": -1.15
+   },
+   "right": {
+    "type": "minecraft:sub",
+    "left": {
+     "type": "minecraft:noise",
+     "noise": "crescent:isles",
+     "xz_scale": 0.75,
+     "y_scale": 1.35
+    },
+    "right": 0.18
+   }
+  }
+ },
+ "x": {
+  "cell_size": 4,
+  "mode": "interpolate_linear"
+ },
+ "y": {
+  "cell_size": 4,
+  "mode": "interpolate_linear"
+ },
+ "z": {
+  "cell_size": 4,
+  "mode": "interpolate_linear"
+ }
+}

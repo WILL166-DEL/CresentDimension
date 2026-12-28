@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "  I",
+  " I ",
+  "S  "
+ ],
+ "key": {
+  "I": "crescent:eclipse_ingot",
+  "S": "crescent:shadow_pelt"
+ },
+ "result": {
+  "id": "crescent:eclipse_katana",
+  "count": 1
+ }
+}

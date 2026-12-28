@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "MMM",
+  "M M",
+  "M M"
+ ],
+ "key": {
+  "M": "crescent:eclipse_ingot"
+ },
+ "result": {
+  "id": "crescent:eclipse_leggings",
+  "count": 1
+ }
+}

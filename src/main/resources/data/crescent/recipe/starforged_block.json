@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "III",
+  "III",
+  "III"
+ ],
+ "key": {
+  "I": "crescent:starforged_ingot"
+ },
+ "result": {
+  "id": "crescent:starforged_block",
+  "count": 1
+ }
+}

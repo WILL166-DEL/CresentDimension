@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "top": "crescent:block/pale_regolith_top",
+  "side": "crescent:block/pale_regolith_side",
+  "bottom": "crescent:block/umbral_slate"
+ }
+}

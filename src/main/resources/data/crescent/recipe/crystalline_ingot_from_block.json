@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "crescent:crystalline_block"
+ ],
+ "result": {
+  "id": "crescent:crystalline_ingot",
+  "count": 4
+ }
+}

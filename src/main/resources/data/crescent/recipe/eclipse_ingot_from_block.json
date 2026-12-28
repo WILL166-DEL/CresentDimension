@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "crescent:eclipse_block"
+ ],
+ "result": {
+  "id": "crescent:eclipse_ingot",
+  "count": 9
+ }
+}
