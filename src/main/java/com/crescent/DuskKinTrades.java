@@ -51,7 +51,7 @@ public final class DuskKinTrades {
 			if (held.is(o.cost()) && held.getCount() >= o.costCount()) {
 				held.shrink(o.costCount());
 				ItemStack reward = new ItemStack(o.result(), o.resultCount());
-				if (!sp.getInventory().add(reward)) sp.drop(reward, false);
+				if (!sp.getInventory().add(reward)) net.minecraft.world.level.block.Block.popResource(sp.level(), sp.blockPosition(), reward);
 				describe(sp, o, "Traded");
 			} else {
 				describe(sp, o, "Needs");

@@ -47,8 +47,7 @@ public final class WeaponPowers {
 					int cooldown = onUse(sp, stack.getItem());
 					if (cooldown > 0) {
 						sp.getCooldowns().addCooldown(stack, cooldown);
-						sp.swing(hand, true);
-						return InteractionResult.SUCCESS;
+						return InteractionResult.SUCCESS_SERVER;
 					}
 				}
 			}
