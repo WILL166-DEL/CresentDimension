@@ -11,8 +11,13 @@ import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.model.geom.ModelLayerLocation;
-import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.core.Registry;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.Mob;
 
 public class CrescentClient implements ClientModInitializer {
 	private static final Map<String, Float> SHADOWS = Map.of("moon_grazer", 0.7f, "lunar_moth", 0.3f, "glimmer_fin", 0.2f, "pebble_shell", 0.6f,
@@ -24,7 +29,8 @@ public class CrescentClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		ModEntities.ALL.forEach((name, type) -> {
 			ModelLayerRegistry.registerModelLayer(layer(name), () -> ModelData.mob(name));
-			EntityRenderers.register(type, context -> new CrescentRenderer<>(context, name, SHADOWS.getOrDefault(name, 0.5f)));
+			EntityRendererProvider<Mob> renderer = context -> new CrescentRenderer<>(context, name, SHADOWS.getOrDefault(name, 0.5f));
+			Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ResourceKey.create(ClientRegistries.ENTITY_RENDERER, CrescentMod.id(name)), renderer);
 		});
 		CrescentArmor.register();
 		CrescentShaders.register();

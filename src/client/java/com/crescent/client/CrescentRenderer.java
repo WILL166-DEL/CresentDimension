@@ -28,7 +28,7 @@ public class CrescentRenderer<T extends Mob> extends MobRenderer<T, CrescentRend
 	@Override
 	public void extractRenderState(T mob, CrescentRenderState state, float partialTick) {
 		super.extractRenderState(mob, state, partialTick);
-		state.attack = mob.getAttackAnim(partialTick);
+		state.attack = mob.getSwingAnimation(partialTick);
 		state.angry = mob.isAggressive();
 	}
 
