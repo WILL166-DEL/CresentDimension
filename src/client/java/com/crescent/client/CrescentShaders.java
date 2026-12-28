@@ -43,7 +43,10 @@ public final class CrescentShaders {
 			{-1, -1, -1, -1, -1, 1, -1, 1, 1, -1, 1, -1}, {1, -1, -1, 1, 1, -1, 1, 1, 1, 1, -1, 1},
 			{-1, -1, -1, 1, -1, -1, 1, -1, 1, -1, -1, 1}, {-1, 1, -1, -1, 1, 1, 1, 1, 1, 1, 1, -1}};
 
-	public static boolean enabled = true;
+	/** Lighter settings help weak computers and phones. */
+	public enum Mode { FULL, SKY_ONLY, OFF }
+
+	public static Mode mode = Mode.FULL;
 	private static boolean applied;
 
 	private CrescentShaders() {}
@@ -58,7 +61,7 @@ public final class CrescentShaders {
 
 	private static void sky(LevelSubmitContext context) {
 		Minecraft client = Minecraft.getInstance();
-		if (!here(client)) return;
+		if (mode == Mode.OFF || !here(client)) return;
 		// Blindness and darkness should hide the sky too.
 		if (client.player != null && (client.player.hasEffect(MobEffects.BLINDNESS) || client.player.hasEffect(MobEffects.DARKNESS))) return;
 		float r = context.levelState().cameraRenderState.depthFar * 0.55f;
@@ -74,7 +77,7 @@ public final class CrescentShaders {
 
 	/** Turns the bloom on in the Crescent Dimension and off everywhere else. */
 	public static void tick(Minecraft client) {
-		boolean want = enabled && here(client);
+		boolean want = mode == Mode.FULL && here(client);
 		if (want) {
 			if (!applied || client.level.getGameTime() % 20 == 0) ((GameRendererInvoker) client.gameRenderer).crescent$setPostEffect(MOONLIGHT);
 			applied = true;

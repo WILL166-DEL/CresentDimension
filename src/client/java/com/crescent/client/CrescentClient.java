@@ -40,8 +40,13 @@ public class CrescentClient implements ClientModInitializer {
 				new KeyMapping("key.crescent.shaders", InputConstants.Type.KEYBOARD, InputConstants.KEY_K, category), KeyMappingContext.IN_GAME);
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			while (toggle.consumeClick()) {
-				CrescentShaders.enabled = !CrescentShaders.enabled;
-				if (client.player != null) client.player.sendOverlayMessage(Component.literal("Moonlight shader " + (CrescentShaders.enabled ? "on" : "off")));
+				CrescentShaders.Mode[] modes = CrescentShaders.Mode.values();
+				CrescentShaders.mode = modes[(CrescentShaders.mode.ordinal() + 1) % modes.length];
+				if (client.player != null) client.player.sendOverlayMessage(Component.literal("Crescent shaders: " + switch (CrescentShaders.mode) {
+					case FULL -> "full";
+					case SKY_ONLY -> "sky only";
+					case OFF -> "off (fastest)";
+				}));
 			}
 			CrescentShaders.tick(client);
 		});

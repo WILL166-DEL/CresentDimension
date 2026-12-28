@@ -82,6 +82,16 @@ public final class Fx {
 				ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player)).getLocation();
 	}
 
+	/** Like aim, but also stops at the first creature in the way. */
+	public static Vec3 aimAtTarget(ServerPlayer player, double range) {
+		Vec3 eye = player.getEyePosition(), best = aim(player, range);
+		for (LivingEntity e : onLine(player, player.level(), eye, best, 0.4)) {
+			Vec3 at = e.position().add(0, 0.1, 0);
+			if (at.distanceToSqr(eye) < best.distanceToSqr(eye)) best = at;
+		}
+		return best;
+	}
+
 	public static void hurt(LivingEntity caster, LivingEntity target, float amount) {
 		ServerLevel level = (ServerLevel) target.level();
 		target.hurtServer(level, caster instanceof ServerPlayer p ? level.damageSources().playerAttack(p) : level.damageSources().mobAttack(caster), amount);

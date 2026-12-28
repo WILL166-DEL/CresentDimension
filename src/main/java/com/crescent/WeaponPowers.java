@@ -142,6 +142,7 @@ public final class WeaponPowers {
 			if (!level.noCollision(p, p.getBoundingBox().move(behind.subtract(p.position())))) behind = best.position();
 			Fx.puff(level, ParticleTypes.REVERSE_PORTAL, start, 40, 0.4, 0.1);
 			p.teleportTo(level, behind.x, behind.y, behind.z, Set.of(), best.getYRot(), 10, true);
+			Fx.hurt(p, best, 5);
 			Fx.effect(best, MobEffects.SLOWNESS, 40, 3);
 			Fx.sound(level, behind, "entity.enderman.teleport", 1, 1.6f);
 			return 70;
@@ -214,7 +215,7 @@ public final class WeaponPowers {
 			return 90;
 		}
 		if (item == ModItems.STARCALLER_STAFF) {
-			Vec3 aim = Fx.aim(p, 40);
+			Vec3 aim = Fx.aimAtTarget(p, 40);
 			Fx.sound(level, start, "block.beacon.power_select", 1, 1.6f);
 			Fx.ring(level, ParticleTypes.END_ROD, aim.add(0, 0.2, 0), 5, 50);
 			for (int i = 0; i < 10; i++) {
@@ -242,7 +243,7 @@ public final class WeaponPowers {
 			return 70;
 		}
 		if (item == ModItems.GRAVITY_MAUL) {
-			Vec3 c = Fx.aim(p, 22).add(0, 1.6, 0);
+			Vec3 c = Fx.aimAtTarget(p, 22).add(0, 1.6, 0);
 			Fx.sound(level, c, "block.respawn_anchor.charge", 1.4f, 0.5f);
 			Tasks.run(61, t -> {
 				if (t == 60) {

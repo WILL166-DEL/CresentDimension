@@ -10,7 +10,7 @@ Build a frame of Crystalline Blocks (inside at least 2 wide x 3 tall, corners op
 Quick test with cheats: `/execute in crescent:crescent run tp @s 0 150 0`
 
 ## Shaders
-The sky and moonlight bloom are built in and switch on by themselves in the Crescent Dimension. Press **K** to turn the bloom on or off.
+The sky and moonlight bloom are built in and switch on by themselves in the Crescent Dimension. Press **K** to switch between full, sky only, and off. Use "off" on phones or slow computers.
 
 ## Build
 Pushing to GitHub builds the jar: open **Actions**, pick the latest run, download **CrescentDimension-mod**.
