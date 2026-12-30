@@ -77,11 +77,12 @@ public class ChakramEntity extends Projectile {
 	/** Swaps the player to the disc and cuts everything around it. */
 	private int jumpTo(ServerPlayer p) {
 		ServerLevel level = p.level();
-		Vec3 from = p.position(), to = position().add(0, -0.5, 0);
+		Vec3 from = p.position(), disc = position().add(0, -0.5, 0), to = disc, toward = from.subtract(disc).normalize();
 		boolean fits = false;
-		for (double up = 0; up <= 1.5 && !fits; up += 0.5) {
-			fits = level.noCollision(p, p.getBoundingBox().move(to.add(0, up, 0).subtract(from)));
-			if (fits) to = to.add(0, up, 0);
+		// Beside a wall or floor there may be no room exactly at the disc, so look a little closer and higher.
+		for (double near = 0; near <= 2 && !fits; near += 0.5) for (double up = 0; up <= 1.5 && !fits; up += 0.5) {
+			to = disc.add(toward.scale(near)).add(0, up, 0);
+			fits = level.noCollision(p, p.getBoundingBox().move(to.subtract(from)));
 		}
 		if (!fits) { turnBack(); return 4; }
 		Fx.line(level, Fx.dust(Fx.VIOLET, 1.4f), from.add(0, 1, 0), to.add(0, 1, 0), 0.6);

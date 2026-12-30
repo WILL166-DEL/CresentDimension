@@ -10,6 +10,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.BlockGetter;
@@ -18,12 +19,14 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.WaterFluid;
 
 /** The special water of the Crescent Dimension: it glows, heals, and lets players breathe below the surface. */
 public final class Moonwater extends WaterFluid {
 	public static final ResourceKey<Item> BUCKET = ResourceKey.create(Registries.ITEM, CrescentMod.id("moonwater_bucket"));
+	public static final TagKey<Fluid> TAG = TagKey.create(Registries.FLUID, CrescentMod.id("moonwater"));
 	public static final Moonwater FLUID = Registry.register(BuiltInRegistries.FLUID, CrescentMod.id("moonwater"), new Moonwater());
 	private static final ResourceKey<Block> KEY = ResourceKey.create(Registries.BLOCK, CrescentMod.id("moonwater"));
 	public static final LiquidBlock BLOCK = Registry.register(BuiltInRegistries.BLOCK, KEY,

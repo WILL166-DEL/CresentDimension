@@ -11,7 +11,8 @@
 		"main": ["com.crescent.CrescentMod"],
 		"client": ["com.crescent.client.CrescentClient"]
 	},
-	"mixins": [{ "config": "crescent.client.mixins.json", "environment": "client" }],
+	"mixins": [
+		"crescent.mixins.json",{ "config": "crescent.client.mixins.json", "environment": "client" }],
 	"depends": {
 		"fabricloader": ">=0.20.1",
 		"minecraft": "~26.4",
