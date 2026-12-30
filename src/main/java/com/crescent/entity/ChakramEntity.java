@@ -25,7 +25,7 @@ import net.minecraft.world.phys.Vec3;
 
 /** The thrown Twilight Chakram. It ricochets off blocks, hunts enemies after each bounce, and hits harder the farther it has gone. */
 public class ChakramEntity extends Projectile {
-	private static final double SPEED = 1.9, RANGE = 88, HOMING = 16;
+	private static final double SPEED = 1.9, RANGE = 88, HOMING = 20;
 	private static final int MAX_BOUNCES = 12, MAX_IN_AIR = 6;
 	private static final float BASE = 9, PER_BLOCK = 0.25f, PER_BOUNCE = 4;
 

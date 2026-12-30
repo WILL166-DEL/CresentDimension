@@ -2,8 +2,10 @@ package com.crescent;
 
 import com.crescent.entity.CrescentWarden;
 import com.crescent.entity.EclipseSovereign;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
 import java.util.Set;
 import java.util.UUID;
@@ -41,6 +43,8 @@ public final class ZoneSpawner {
 	private static final int MAX_MOBS = 18, MAX_HOSTILE = 3;
 	private static final Random RNG = new Random();
 	private static final Set<UUID> PRESENT = new HashSet<>();
+	/** When each player last arrived. Saved creatures load a moment after the player, so the clean-up repeats for a while. */
+	private static final Map<UUID, Integer> ARRIVED = new HashMap<>();
 
 	private ZoneSpawner() {}
 
@@ -58,7 +62,8 @@ public final class ZoneSpawner {
 			if (server.getTickCount() % 100 != 0) return;
 			CrescentData data = CrescentData.get(server);
 			for (ServerPlayer p : level.players()) {
-				sweep(level, p.getBoundingBox().inflate(96), data, false);
+				boolean fresh = server.getTickCount() - ARRIVED.getOrDefault(p.getUUID(), -9999) < 300;
+				sweep(level, p.getBoundingBox().inflate(fresh ? SAFE_RADIUS : 96), data, fresh);
 				if (level.getGameRules().get(GameRules.SPAWN_MOBS)) spawnAround(level, p, data);
 			}
 		});
@@ -68,6 +73,7 @@ public final class ZoneSpawner {
 	private static void arrive(ServerPlayer p) {
 		CrescentData data = CrescentData.get(p.level().getServer());
 		data.arrived(p.getUUID(), p.blockPosition());
+		ARRIVED.put(p.getUUID(), p.level().getServer().getTickCount());
 		sweep(p.level(), p.getBoundingBox().inflate(SAFE_RADIUS), data, true);
 	}
 
