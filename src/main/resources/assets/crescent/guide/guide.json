@@ -1,0 +1,994 @@
+{
+ "chapters": [
+  {
+   "title": "Start here",
+   "icon": "crescent:crescent_guide",
+   "pages": [
+    {
+     "title": "Welcome, traveller",
+     "text": "The Crescent Dimension is a moonlit world of crystal peaks, floating islands and glowing water. This book tells you how to get there, how to stay alive and how to make every armour set and weapon.\n\nYour path:\n1. Mine Crystalline Ore and build the portal\n2. Gather ores and hides near your arrival point\n3. Craft your first armour set and weapon\n4. Beat the Crescent Warden for Eclipse Cores\n5. Forge Starforged gear\n6. Summon and defeat the Eclipse Sovereign",
+     "recipes": [],
+     "items": []
+    },
+    {
+     "title": "Before you go",
+     "text": "Bring an iron pickaxe or better, food, a bed for your spawn point, and torches. Diamond tools are needed for Axolotl and Eclipse ore.\n\nLost this book? Make another one.",
+     "recipes": [
+      {
+       "kind": "craft",
+       "grid": [
+        "minecraft:book",
+        "crescent:raw_crystalline",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       "result": "crescent:crescent_guide",
+       "count": 1
+      }
+     ],
+     "items": []
+    },
+    {
+     "title": "Your safe haven",
+     "text": "Hostile creatures never appear within 150 blocks of the place where you arrive or respawn. Build your base there. Past that distance the wilds are dangerous, so go out armed.\n\nThe creatures inside the safe zone are peaceful, and the stag only fights if you hit it first.",
+     "recipes": [],
+     "items": []
+    }
+   ]
+  },
+  {
+   "title": "The portal",
+   "icon": "crescent:crystalline_block",
+   "pages": [
+    {
+     "title": "Crystalline Ore",
+     "text": "Dig for Crystalline Ore in the Overworld below height 64. It glows cyan. Smelt it, then make blocks from the ingots.\n\nThe portal needs 10 Crystalline Blocks (40 ingots) and Flint & Steel.",
+     "recipes": [
+      {
+       "kind": "smelt",
+       "grid": [
+        "crescent:raw_crystalline"
+       ],
+       "result": "crescent:crystalline_ingot",
+       "count": 1
+      },
+      {
+       "kind": "craft",
+       "grid": [
+        "crescent:crystalline_ingot",
+        "crescent:crystalline_ingot",
+        "",
+        "crescent:crystalline_ingot",
+        "crescent:crystalline_ingot",
+        "",
+        "",
+        "",
+        ""
+       ],
+       "result": "crescent:crystalline_block",
+       "count": 1
+      }
+     ],
+     "items": []
+    },
+    {
+     "title": "Building the gate",
+     "text": "Build an upright frame that is 4 blocks wide and 5 blocks tall, with an empty 2 by 3 middle. The four corners are optional.\n\nUse Flint & Steel on the inside of the frame. Step in, and you will arrive beside a matching gate.\n\nTo go home, step out of the gate and walk back in.",
+     "recipes": [],
+     "items": [
+      "crescent:crystalline_block",
+      "minecraft:flint_and_steel"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Exploring",
+   "icon": "crescent:lunar_crystal",
+   "pages": [
+    {
+     "title": "The four lands",
+     "text": "Crystal Wilds: spires of Crystalline Block. Free building material.\n\nMoonpetal Meadow: open turf, flowers and grazers. A gentle place to start.\n\nLunar Grove: violet trees. Your source of Lunar Logs.\n\nUmbral Barrens: dark slate and drifting ash. Good for ore, bad for rest.",
+     "recipes": [],
+     "items": [
+      "crescent:crystalline_block",
+      "crescent:moonpetal",
+      "crescent:lunar_log",
+      "crescent:umbral_slate"
+     ]
+    },
+    {
+     "title": "Moonwater",
+     "text": "Moonwater is the glowing water of this world. It fills the seas and pools and falls from the islands in the sky.\n\nStanding in it heals you, lets you breathe below the surface and helps you see in the dark. Pick it up with a bucket and make a healing pool at home.",
+     "recipes": [],
+     "items": [
+      "crescent:moonwater_bucket"
+     ]
+    },
+    {
+     "title": "Moon Shrines",
+     "text": "Look for a ring of pillars with a great crescent moon behind it. The chest inside holds ingots, Eclipse Cores and sometimes a smithing template or a weapon.\n\nTry this command to find the nearest land you want:\n/locate biome crescent:lunar_grove",
+     "recipes": [],
+     "items": []
+    },
+    {
+     "title": "Lights and building",
+     "text": "Moon Lanterns are bright and gold-edged. Lunar Planks work in any wooden recipe that takes planks.",
+     "recipes": [
+      {
+       "kind": "craft",
+       "grid": [
+        "",
+        "minecraft:gold_nugget",
+        "",
+        "minecraft:gold_nugget",
+        "crescent:lunar_crystal",
+        "minecraft:gold_nugget",
+        "",
+        "minecraft:gold_nugget",
+        ""
+       ],
+       "result": "crescent:moon_lantern",
+       "count": 2
+      },
+      {
+       "kind": "craft",
+       "grid": [
+        "crescent:lunar_log",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       "result": "crescent:lunar_planks",
+       "count": 4
+      },
+      {
+       "kind": "craft",
+       "grid": [
+        "crescent:umbral_slate",
+        "crescent:umbral_slate",
+        "",
+        "crescent:umbral_slate",
+        "crescent:umbral_slate",
+        "",
+        "",
+        "",
+        ""
+       ],
+       "result": "crescent:umbral_bricks",
+       "count": 4
+      }
+     ],
+     "items": []
+    }
+   ]
+  },
+  {
+   "title": "Creatures",
+   "icon": "crescent:moon_grazer_spawn_egg",
+   "pages": [
+    {
+     "title": "Peaceful",
+     "text": "Moon Grazer: Shimmering Fleece and beef\nPebble Shell: Crescent Shards\nLunar Moth and Crescent Wisp: Crescent Dust\nGlimmer Fin: lives in moonwater\nDusk Kin: a trader who takes shards and fleece. Sneak + right-click shows the next offer, right-click buys it.\nEclipse Stag: leaves you alone unless you hit it. Drops shards and raw Eclipse.",
+     "recipes": [],
+     "items": [
+      "crescent:shimmering_fleece",
+      "crescent:crescent_shard",
+      "crescent:crescent_dust",
+      "crescent:raw_eclipse"
+     ]
+    },
+    {
+     "title": "Hostile",
+     "text": "These live more than 150 blocks from your arrival point.\n\nUmbral Stalker: fast, leaps at you. Drops Shadow Pelt.\nRift Weaver: teleports behind you. Drops Phase Silk.\nSpore Hulk: slow, but throws you into the air. Drops dust and raw Celestite.\n\nA sweep of the Twilight Chakram handles all three.",
+     "recipes": [],
+     "items": [
+      "crescent:shadow_pelt",
+      "crescent:phase_silk",
+      "crescent:raw_celestite"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ores",
+   "icon": "crescent:raw_celestite",
+   "pages": [
+    {
+     "title": "Where to dig",
+     "text": "Crystalline: heights 8 to 120. Iron pickaxe.\nCelestite: heights 70 to 215, in hills and floating islands. Iron pickaxe.\nEclipse: deep, heights 4 to 34. Diamond pickaxe.\nAxolotl Geode: heights 6 to 48. Diamond pickaxe.\n\nFortune works on all of them.",
+     "recipes": [],
+     "items": [
+      "crescent:crystalline_ore",
+      "crescent:celestite_ore",
+      "crescent:eclipse_ore",
+      "crescent:axolotl_geode_ore"
+     ]
+    },
+    {
+     "title": "Smelting",
+     "text": "A furnace or a blast furnace will do.",
+     "recipes": [
+      {
+       "kind": "smelt",
+       "grid": [
+        "crescent:raw_crystalline"
+       ],
+       "result": "crescent:crystalline_ingot",
+       "count": 1
+      },
+      {
+       "kind": "smelt",
+       "grid": [
+        "crescent:raw_celestite"
+       ],
+       "result": "crescent:celestite_ingot",
+       "count": 1
+      },
+      {
+       "kind": "smelt",
+       "grid": [
+        "crescent:raw_eclipse"
+       ],
+       "result": "crescent:eclipse_ingot",
+       "count": 1
+      },
+      {
+       "kind": "smelt",
+       "grid": [
+        "crescent:raw_axolotl"
+       ],
+       "result": "crescent:axolotl_ingot",
+       "count": 1
+      }
+     ],
+     "items": []
+    },
+    {
+     "title": "Starforged Ingot",
+     "text": "The strongest metal. One craft gives 2 ingots and needs every other ingot, an Eclipse Core and 2 Crescent Dust.\n\nEclipse Cores come from the Crescent Warden and from Moon Shrine chests.",
+     "recipes": [
+      {
+       "kind": "craft",
+       "grid": [
+        "crescent:crystalline_ingot",
+        "crescent:celestite_ingot",
+        "crescent:eclipse_ingot",
+        "crescent:axolotl_ingot",
+        "crescent:eclipse_core",
+        "crescent:crescent_dust",
+        "crescent:crescent_dust",
+        "",
+        ""
+       ],
+       "result": "crescent:starforged_ingot",
+       "count": 2
+      }
+     ],
+     "items": []
+    },
+    {
+     "title": "Smithing templates",
+     "text": "Find your first template in a Moon Shrine or take it from the Crescent Warden. After that you can copy it here: 1 template becomes 2.",
+     "recipes": [
+      {
+       "kind": "craft",
+       "grid": [
+        "minecraft:diamond",
+        "crescent:axolotl_upgrade_smithing_template",
+        "minecraft:diamond",
+        "minecraft:diamond",
+        "crescent:umbral_slate",
+        "minecraft:diamond",
+        "minecraft:diamond",
+        "minecraft:diamond",
+        "minecraft:diamond"
+       ],
+       "result": "crescent:axolotl_upgrade_smithing_template",
+       "count": 2
+      },
+      {
+       "kind": "craft",
+       "grid": [
+        "minecraft:diamond",
+        "crescent:starforged_upgrade_smithing_template",
+        "minecraft:diamond",
+        "minecraft:diamond",
+        "crescent:celestite_block",
+        "minecraft:diamond",
+        "minecraft:diamond",
+        "minecraft:diamond",
+        "minecraft:diamond"
+       ],
+       "result": "crescent:starforged_upgrade_smithing_template",
+       "count": 2
+      }
+     ],
+     "items": []
+    }
+   ]
+  },
+  {
+   "title": "Armour",
+   "icon": "crescent:eclipse_chestplate",
+   "pages": [
+    {
+     "title": "Moonweave",
+     "text": "The easiest set. Full set: vanish while you sneak, and heal in moonlight.",
+     "recipes": [
+      {
+       "kind": "craft",
+       "grid": [
+        "crescent:shimmering_fleece",
+        "crescent:shadow_pelt",
+        "crescent:shimmering_fleece",
+        "crescent:shimmering_fleece",
+        "",
+        "crescent:shimmering_fleece",
+        "",
+        "",
+        ""
+       ],
+       "result": "crescent:moonweave_helmet",
+       "count": 1
+      },
+      {
+       "kind": "craft",
+       "grid": [
+        "crescent:shadow_pelt",
+        "",
+        "crescent:shadow_pelt",
+        "crescent:shimmering_fleece",
+        "crescent:shadow_pelt",
+        "crescent:shimmering_fleece",
+        "crescent:shimmering_fleece",
+        "crescent:shimmering_fleece",
+        "crescent:shimmering_fleece"
+       ],
+       "result": "crescent:moonweave_chestplate",
+       "count": 1
+      },
+      {
+       "kind": "craft",
+       "grid": [
+        "crescent:shimmering_fleece",
+        "crescent:shadow_pelt",
+        "crescent:shimmering_fleece",
+        "crescent:shimmering_fleece",
+        "",
+        "crescent:shimmering_fleece",
+        "crescent:shimmering_fleece",
+        "",
+        "crescent:shimmering_fleece"
+       ],
+       "result": "crescent:moonweave_leggings",
+       "count": 1
+      },
+      {
+       "kind": "craft",
+       "grid": [
+        "crescent:shadow_pelt",
+        "",
+        "crescent:shadow_pelt",
+        "crescent:shimmering_fleece",
+        "",
+        "crescent:shimmering_fleece",
+        "",
+        "",
+        ""
+       ],
+       "result": "crescent:moonweave_boots",
+       "count": 1
+      }
+     ],
+     "items": []
+    },
+    {
+     "title": "Celestite",
+     "text": "For explorers. Full set: sneak to leap into the sky, then glide down safely.",
+     "recipes": [
+      {
+       "kind": "craft",
+       "grid": [
+        "crescent:celestite_ingot",
+        "crescent:celestite_ingot",
+        "crescent:celestite_ingot",
+        "crescent:celestite_ingot",
+        "",
+        "crescent:celestite_ingot",
+        "",
+        "",
+        ""
+       ],
+       "result": "crescent:celestite_helmet",
+       "count": 1
+      },
+      {
+       "kind": "craft",
+       "grid": [
+        "crescent:celestite_ingot",
+        "",
+        "crescent:celestite_ingot",
+        "crescent:celestite_ingot",
+        "crescent:crescent_shard",
+        "crescent:celestite_ingot",
+        "crescent:celestite_ingot",
+        "crescent:celestite_ingot",
+        "crescent:celestite_ingot"
+       ],
+       "result": "crescent:celestite_chestplate",
+       "count": 1
+      },
+      {
+       "kind": "craft",
+       "grid": [
+        "crescent:celestite_ingot",
+        "crescent:celestite_ingot",
+        "crescent:celestite_ingot",
+        "crescent:celestite_ingot",
+        "",
+        "crescent:celestite_ingot",
+        "crescent:celestite_ingot",
+        "",
+        "crescent:celestite_ingot"
+       ],
+       "result": "crescent:celestite_leggings",
+       "count": 1
+      },
+      {
+       "kind": "craft",
+       "grid": [
+        "crescent:celestite_ingot",
+        "",
+        "crescent:celestite_ingot",
+        "crescent:celestite_ingot",
+        "",
+        "crescent:celestite_ingot",
+        "",
+        "",
+        ""
+       ],
+       "result": "crescent:celestite_boots",
+       "count": 1
+      }
+     ],
+     "items": []
+    },
+    {
+     "title": "Eclipse",
+     "text": "For fighters. Full set: Strength II and a burning ring that hurts enemies near you.",
+     "recipes": [
+      {
+       "kind": "craft",
+       "grid": [
+        "crescent:eclipse_ingot",
+        "crescent:eclipse_ingot",
+        "crescent:eclipse_ingot",
+        "crescent:eclipse_ingot",
+        "",
+        "crescent:eclipse_ingot",
+        "",
+        "",
+        ""
+       ],
+       "result": "crescent:eclipse_helmet",
+       "count": 1
+      },
+      {
+       "kind": "craft",
+       "grid": [
+        "crescent:eclipse_ingot",
+        "",
+        "crescent:eclipse_ingot",
+        "crescent:eclipse_ingot",
+        "crescent:eclipse_core",
+        "crescent:eclipse_ingot",
+        "crescent:eclipse_ingot",
+        "crescent:eclipse_ingot",
+        "crescent:eclipse_ingot"
+       ],
+       "result": "crescent:eclipse_chestplate",
+       "count": 1
+      },
+      {
+       "kind": "craft",
+       "grid": [
+        "crescent:eclipse_ingot",
+        "crescent:eclipse_ingot",
+        "crescent:eclipse_ingot",
+        "crescent:eclipse_ingot",
+        "",
+        "crescent:eclipse_ingot",
+        "crescent:eclipse_ingot",
+        "",
+        "crescent:eclipse_ingot"
+       ],
+       "result": "crescent:eclipse_leggings",
+       "count": 1
+      },
+      {
+       "kind": "craft",
+       "grid": [
+        "crescent:eclipse_ingot",
+        "",
+        "crescent:eclipse_ingot",
+        "crescent:eclipse_ingot",
+        "",
+        "crescent:eclipse_ingot",
+        "",
+        "",
+        ""
+       ],
+       "result": "crescent:eclipse_boots",
+       "count": 1
+      }
+     ],
+     "items": []
+    },
+    {
+     "title": "Axolotl",
+     "text": "Upgrade netherite at a smithing table. Full set: 20 extra hearts and Resistance III.",
+     "recipes": [
+      {
+       "kind": "smith",
+       "grid": [
+        "crescent:axolotl_upgrade_smithing_template",
+        "minecraft:netherite_helmet",
+        "crescent:axolotl_ingot"
+       ],
+       "result": "crescent:axolotl_helmet",
+       "count": 1
+      },
+      {
+       "kind": "smith",
+       "grid": [
+        "crescent:axolotl_upgrade_smithing_template",
+        "minecraft:netherite_chestplate",
+        "crescent:axolotl_ingot"
+       ],
+       "result": "crescent:axolotl_chestplate",
+       "count": 1
+      },
+      {
+       "kind": "smith",
+       "grid": [
+        "crescent:axolotl_upgrade_smithing_template",
+        "minecraft:netherite_leggings",
+        "crescent:axolotl_ingot"
+       ],
+       "result": "crescent:axolotl_leggings",
+       "count": 1
+      },
+      {
+       "kind": "smith",
+       "grid": [
+        "crescent:axolotl_upgrade_smithing_template",
+        "minecraft:netherite_boots",
+        "crescent:axolotl_ingot"
+       ],
+       "result": "crescent:axolotl_boots",
+       "count": 1
+      }
+     ],
+     "items": []
+    },
+    {
+     "title": "Starforged",
+     "text": "Upgrade Axolotl armour. Full set: flight, 20 extra hearts, and one rebirth when you would die.",
+     "recipes": [
+      {
+       "kind": "smith",
+       "grid": [
+        "crescent:starforged_upgrade_smithing_template",
+        "crescent:axolotl_helmet",
+        "crescent:starforged_ingot"
+       ],
+       "result": "crescent:starforged_helmet",
+       "count": 1
+      },
+      {
+       "kind": "smith",
+       "grid": [
+        "crescent:starforged_upgrade_smithing_template",
+        "crescent:axolotl_chestplate",
+        "crescent:starforged_ingot"
+       ],
+       "result": "crescent:starforged_chestplate",
+       "count": 1
+      },
+      {
+       "kind": "smith",
+       "grid": [
+        "crescent:starforged_upgrade_smithing_template",
+        "crescent:axolotl_leggings",
+        "crescent:starforged_ingot"
+       ],
+       "result": "crescent:starforged_leggings",
+       "count": 1
+      },
+      {
+       "kind": "smith",
+       "grid": [
+        "crescent:starforged_upgrade_smithing_template",
+        "crescent:axolotl_boots",
+        "crescent:starforged_ingot"
+       ],
+       "result": "crescent:starforged_boots",
+       "count": 1
+      }
+     ],
+     "items": []
+    }
+   ]
+  },
+  {
+   "title": "Weapons",
+   "icon": "crescent:twilight_chakram",
+   "pages": [
+    {
+     "title": "Twilight Chakram",
+     "text": "Right-click: throw it. Throw again at once, there is no long wait.\nIt bounces off blocks and turns toward enemies after each bounce. Distance and bounces both raise its damage.\nSneak + right-click with a disc in the air: jump to it and cut everything around you.\nSneak + right-click with none in the air: Twilight Storm, eight discs at once.",
+     "recipes": [
+      {
+       "kind": "craft",
+       "grid": [
+        "crescent:crystalline_ingot",
+        "crescent:shadow_pelt",
+        "crescent:crystalline_ingot",
+        "crescent:shadow_pelt",
+        "",
+        "crescent:shadow_pelt",
+        "crescent:crystalline_ingot",
+        "crescent:shadow_pelt",
+        "crescent:crystalline_ingot"
+       ],
+       "result": "crescent:twilight_chakram",
+       "count": 1
+      }
+     ],
+     "items": []
+    },
+    {
+     "title": "Blades (1/2)",
+     "text": "Most powers are on right-click. Hover over a weapon to read its power.",
+     "recipes": [
+      {
+       "kind": "craft",
+       "grid": [
+        "crescent:crystalline_ingot",
+        "crescent:crescent_shard",
+        "crescent:crescent_shard",
+        "",
+        "minecraft:stick",
+        "",
+        "",
+        "minecraft:stick",
+        ""
+       ],
+       "result": "crescent:crescent_scythe",
+       "count": 1
+      },
+      {
+       "kind": "craft",
+       "grid": [
+        "",
+        "crescent:eclipse_ingot",
+        "crescent:eclipse_core",
+        "",
+        "minecraft:stick",
+        "crescent:eclipse_ingot",
+        "minecraft:stick",
+        "",
+        ""
+       ],
+       "result": "crescent:eclipse_glaive",
+       "count": 1
+      },
+      {
+       "kind": "craft",
+       "grid": [
+        "crescent:crystalline_ingot",
+        "",
+        "crescent:crystalline_ingot",
+        "crescent:phase_silk",
+        "",
+        "crescent:phase_silk",
+        "minecraft:stick",
+        "",
+        "minecraft:stick"
+       ],
+       "result": "crescent:rift_silk_daggers",
+       "count": 1
+      },
+      {
+       "kind": "craft",
+       "grid": [
+        "",
+        "",
+        "crescent:celestite_ingot",
+        "",
+        "crescent:crescent_shard",
+        "",
+        "minecraft:stick",
+        "",
+        ""
+       ],
+       "result": "crescent:comet_spear",
+       "count": 1
+      }
+     ],
+     "items": []
+    },
+    {
+     "title": "Blades (2/2)",
+     "text": "Comet Spear turns you into a comet. Aurora Blade fires a beam.",
+     "recipes": [
+      {
+       "kind": "craft",
+       "grid": [
+        "",
+        "",
+        "crescent:eclipse_ingot",
+        "",
+        "crescent:eclipse_ingot",
+        "",
+        "crescent:shadow_pelt",
+        "",
+        ""
+       ],
+       "result": "crescent:eclipse_katana",
+       "count": 1
+      },
+      {
+       "kind": "craft",
+       "grid": [
+        "crescent:lunar_crystal",
+        "",
+        "",
+        "crescent:starforged_ingot",
+        "",
+        "",
+        "crescent:phase_silk",
+        "",
+        ""
+       ],
+       "result": "crescent:aurora_blade",
+       "count": 1
+      }
+     ],
+     "items": []
+    },
+    {
+     "title": "Heavy weapons",
+     "text": "Slow, with a very big hit.",
+     "recipes": [
+      {
+       "kind": "craft",
+       "grid": [
+        "crescent:crystalline_ingot",
+        "crescent:crescent_shard",
+        "crescent:crystalline_ingot",
+        "crescent:crystalline_ingot",
+        "crescent:eclipse_core",
+        "crescent:crystalline_ingot",
+        "",
+        "minecraft:stick",
+        ""
+       ],
+       "result": "crescent:starfall_warhammer",
+       "count": 1
+      },
+      {
+       "kind": "craft",
+       "grid": [
+        "crescent:celestite_ingot",
+        "crescent:celestite_ingot",
+        "",
+        "crescent:celestite_ingot",
+        "crescent:lunar_log",
+        "",
+        "",
+        "crescent:lunar_log",
+        ""
+       ],
+       "result": "crescent:moonbreaker_axe",
+       "count": 1
+      },
+      {
+       "kind": "craft",
+       "grid": [
+        "crescent:eclipse_ingot",
+        "crescent:eclipse_ingot",
+        "crescent:eclipse_ingot",
+        "crescent:eclipse_ingot",
+        "crescent:eclipse_core",
+        "crescent:eclipse_ingot",
+        "",
+        "crescent:lunar_log",
+        ""
+       ],
+       "result": "crescent:gravity_maul",
+       "count": 1
+      }
+     ],
+     "items": []
+    },
+    {
+     "title": "Staves and bows",
+     "text": "Fight from a distance.",
+     "recipes": [
+      {
+       "kind": "craft",
+       "grid": [
+        "crescent:crescent_dust",
+        "crescent:eclipse_core",
+        "crescent:crescent_dust",
+        "",
+        "minecraft:stick",
+        "",
+        "",
+        "minecraft:stick",
+        ""
+       ],
+       "result": "crescent:void_siphon_staff",
+       "count": 1
+      },
+      {
+       "kind": "craft",
+       "grid": [
+        "crescent:crescent_dust",
+        "crescent:lunar_crystal",
+        "crescent:crescent_dust",
+        "",
+        "crescent:celestite_ingot",
+        "",
+        "",
+        "crescent:celestite_ingot",
+        ""
+       ],
+       "result": "crescent:starcaller_staff",
+       "count": 1
+      },
+      {
+       "kind": "craft",
+       "grid": [
+        "",
+        "crescent:crystalline_ingot",
+        "crescent:phase_silk",
+        "crescent:eclipse_core",
+        "",
+        "crescent:phase_silk",
+        "",
+        "crescent:crystalline_ingot",
+        "crescent:phase_silk"
+       ],
+       "result": "crescent:lunar_phase_bow",
+       "count": 1
+      }
+     ],
+     "items": []
+    },
+    {
+     "title": "Axolotl weapons",
+     "text": "Upgrade these at a smithing table with an Axolotl template and ingot.",
+     "recipes": [
+      {
+       "kind": "smith",
+       "grid": [
+        "crescent:axolotl_upgrade_smithing_template",
+        "minecraft:netherite_sword",
+        "crescent:axolotl_ingot"
+       ],
+       "result": "crescent:tidal_fang_sword",
+       "count": 1
+      },
+      {
+       "kind": "smith",
+       "grid": [
+        "crescent:axolotl_upgrade_smithing_template",
+        "minecraft:trident",
+        "crescent:axolotl_ingot"
+       ],
+       "result": "crescent:leviathans_gill_trident",
+       "count": 1
+      },
+      {
+       "kind": "smith",
+       "grid": [
+        "crescent:axolotl_upgrade_smithing_template",
+        "minecraft:bow",
+        "crescent:axolotl_ingot"
+       ],
+       "result": "crescent:bubble_stream_bow",
+       "count": 1
+      }
+     ],
+     "items": []
+    }
+   ]
+  },
+  {
+   "title": "Bosses",
+   "icon": "crescent:eclipse_core",
+   "pages": [
+    {
+     "title": "Crescent Warden",
+     "text": "A guardian that wanders far from your arrival point. It is rare, so explore widely.\n\nWatch for the orange ring: step out before it lands. At half health it calls Umbral Stalkers.\n\nIt always drops 2 or 3 Eclipse Cores and both smithing templates.",
+     "recipes": [],
+     "items": [
+      "crescent:eclipse_core",
+      "crescent:axolotl_upgrade_smithing_template",
+      "crescent:starforged_upgrade_smithing_template"
+     ]
+    },
+    {
+     "title": "Eclipse Sovereign",
+     "text": "The ruler of this world, 1000 health strong. Craft an Eclipse Sigil and use it on open ground in the Crescent Dimension. The Sovereign rises after a few seconds.\n\nFight far from your base. Its attacks smash craters into the land.",
+     "recipes": [
+      {
+       "kind": "craft",
+       "grid": [
+        "crescent:eclipse_ingot",
+        "crescent:eclipse_core",
+        "crescent:eclipse_ingot",
+        "crescent:phase_silk",
+        "crescent:lunar_crystal",
+        "crescent:phase_silk",
+        "crescent:eclipse_ingot",
+        "crescent:eclipse_core",
+        "crescent:eclipse_ingot"
+       ],
+       "result": "crescent:eclipse_sigil",
+       "count": 1
+      }
+     ],
+     "items": []
+    },
+    {
+     "title": "How to survive it",
+     "text": "Arms raised high: a slam. Run out of its reach.\nOne arm drawn back: a wide claw sweep.\nTail pulled in: a spin. Jump away.\nJaw open and glowing: eclipse breath. Get behind it.\nFoot lifted: the ground splits in a line toward you. Step sideways.\nCrouched with wings up: it leaps onto you.\nWings spread and roaring: meteors. Keep moving.\n\nIt gets faster at two thirds and at one third of its health.",
+     "recipes": [],
+     "items": []
+    },
+    {
+     "title": "The reward",
+     "text": "Eclipse Cores, Starforged Ingots, templates, a mighty weapon and the Sovereign's Heart.\n\nThe Heart is never used up. Right-click it for one minute of Strength, Resistance and Regeneration.",
+     "recipes": [],
+     "items": [
+      "crescent:sovereign_heart",
+      "crescent:starforged_ingot",
+      "crescent:eclipse_core"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Controls",
+   "icon": "crescent:moon_lantern",
+   "pages": [
+    {
+     "title": "Shaders",
+     "text": "Press K to switch between full shaders, sky only, and off. Off is the fastest.\n\nYou can change the key in Options, Controls, Crescent Dimension.",
+     "recipes": [],
+     "items": []
+    },
+    {
+     "title": "For servers",
+     "text": "To stop the Sovereign from breaking blocks, turn off the mob griefing game rule. To stop creatures from appearing on their own, turn off the mob spawning game rule.",
+     "recipes": [],
+     "items": []
+    }
+   ]
+  }
+ ]
+}

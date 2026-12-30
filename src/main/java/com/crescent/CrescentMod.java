@@ -21,6 +21,7 @@ public class CrescentMod implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		ModBlocks.initialize();
+		Moonwater.register();
 		ModEntities.initialize();
 		ModItems.initialize();
 
@@ -33,5 +34,6 @@ public class CrescentMod implements ModInitializer {
 		WeaponPowers.register();
 		ZoneSpawner.register();
 		DuskKinTrades.register();
+		GuideItem.register();
 	}
 }

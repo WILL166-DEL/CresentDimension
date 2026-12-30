@@ -1,0 +1,43 @@
+{
+ "type": "minecraft:lake",
+ "barrier": {
+  "id": "crescent:pale_regolith"
+ },
+ "can_place_feature": {
+  "type": "minecraft:true"
+ },
+ "can_replace_with_air_or_fluid": {
+  "type": "minecraft:not",
+  "predicate": {
+   "type": "minecraft:matching_blocks",
+   "blocks": [
+    "minecraft:chest",
+    "minecraft:bedrock",
+    "crescent:crescent_portal",
+    "crescent:crystalline_block",
+    "crescent:lunar_log",
+    "crescent:umbral_bricks"
+   ]
+  }
+ },
+ "can_replace_with_barrier": {
+  "type": "minecraft:not",
+  "predicate": {
+   "type": "minecraft:matching_blocks",
+   "blocks": [
+    "minecraft:chest",
+    "minecraft:bedrock",
+    "crescent:crescent_portal",
+    "crescent:crystalline_block",
+    "crescent:lunar_log",
+    "crescent:umbral_bricks"
+   ]
+  }
+ },
+ "fluid": {
+  "id": "crescent:moonwater",
+  "properties": {
+   "level": "0"
+  }
+ }
+}

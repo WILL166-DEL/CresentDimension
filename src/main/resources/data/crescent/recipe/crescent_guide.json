@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:book",
+  "crescent:raw_crystalline"
+ ],
+ "result": {
+  "id": "crescent:crescent_guide",
+  "count": 1
+ }
+}

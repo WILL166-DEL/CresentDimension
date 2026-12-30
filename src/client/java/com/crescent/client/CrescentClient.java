@@ -1,7 +1,10 @@
 package com.crescent.client;
 
 import com.crescent.CrescentMod;
+import com.crescent.GuideItem;
 import com.crescent.ModEntities;
+import com.crescent.Moonwater;
+import com.crescent.entity.ChakramEntity;
 import com.mojang.blaze3d.platform.InputConstants;
 import java.util.Map;
 import net.fabricmc.api.ClientModInitializer;
@@ -9,7 +12,11 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingContext;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
+import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.block.FluidModel;
+import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.core.registries.ClientRegistries;
@@ -29,9 +36,13 @@ public class CrescentClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		ModEntities.ALL.forEach((name, type) -> {
 			ModelLayerRegistry.registerModelLayer(layer(name), () -> ModelData.mob(name));
-			EntityRendererProvider<Mob> renderer = context -> new CrescentRenderer<>(context, name, SHADOWS.getOrDefault(name, 0.5f));
+			EntityRendererProvider<Mob> renderer = context -> new CrescentRenderer<>(context, name, name.equals("eclipse_sovereign") ? 2.4f : SHADOWS.getOrDefault(name, 0.5f));
 			Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ResourceKey.create(ClientRegistries.ENTITY_RENDERER, CrescentMod.id(name)), renderer);
 		});
+		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ResourceKey.create(ClientRegistries.ENTITY_RENDERER, CrescentMod.id("twilight_chakram")),
+				(EntityRendererProvider<ChakramEntity>) ChakramRenderer::new);
+		FluidRenderingRegistry.register(Moonwater.FLUID, new FluidModel.Unbaked(new Material(CrescentMod.id("block/moonwater_still")), new Material(CrescentMod.id("block/moonwater_flow")), null, null));
+		GuideItem.open = () -> Minecraft.getInstance().gui.setScreen(new GuideScreen());
 		CrescentArmor.register();
 		CrescentShaders.register();
 

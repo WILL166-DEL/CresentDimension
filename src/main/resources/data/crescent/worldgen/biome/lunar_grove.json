@@ -2,7 +2,8 @@
  "attributes": {
   "minecraft:visual/sky_color": "#20155c",
   "minecraft:visual/fog_color": "#4a3592",
-  "minecraft:visual/water_fog_color": "#1470b8",
+  "minecraft:visual/water_fog_color": "#143a6b",
+  "minecraft:visual/water_fog_end_distance": 48.0,
   "minecraft:visual/ambient_particles": {
    "argument": [
     {
@@ -24,7 +25,9 @@
  },
  "features": [
   [],
-  [],
+  [
+   "crescent:moon_pool"
+  ],
   [],
   [],
   [
@@ -38,7 +41,9 @@
    "crescent:celestite_ore"
   ],
   [],
-  [],
+  [
+   "crescent:moonfall"
+  ],
   [
    "crescent:lunar_tree",
    "crescent:moonpetals",

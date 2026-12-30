@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:spring_feature",
+ "state": {
+  "id": "crescent:moonwater",
+  "properties": {
+   "level": "8",
+   "source": "true"
+  }
+ },
+ "valid_blocks": [
+  "crescent:umbral_slate",
+  "crescent:pale_regolith",
+  "crescent:moonlit_turf"
+ ]
+}

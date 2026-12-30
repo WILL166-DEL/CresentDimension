@@ -1,5 +1,6 @@
 package com.crescent;
 
+import com.crescent.entity.ChakramEntity;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -269,28 +270,14 @@ public final class WeaponPowers {
 			});
 			return 260;
 		}
-		if (item == ModItems.TWILIGHT_CHAKRAM) {
-			Vec3 dir = p.getLookAngle();
-			Set<UUID> out = new HashSet<>(), back = new HashSet<>();
-			Vec3[] pos = {start};
-			boolean[] returning = {false};
-			Fx.sound(level, start, "item.trident.throw", 1, 1.4f);
-			Tasks.run(80, t -> {
-				if (!p.isAlive() || p.isRemoved() || p.level() != level) return false;
-				Vec3 home = p.position().add(0, 1, 0);
-				Vec3 step = returning[0] ? home.subtract(pos[0]).normalize().scale(1.4) : dir.scale(1.3);
-				Vec3 next = pos[0].add(step);
-				if (!returning[0] && (t >= 13 || !level.getBlockState(net.minecraft.core.BlockPos.containing(next)).getCollisionShape(level, net.minecraft.core.BlockPos.containing(next)).isEmpty())) returning[0] = true;
-				else pos[0] = next;
-				for (int i = 0; i < 10; i++) {
-					double a = t * 1.1 + i * Math.PI / 5;
-					Fx.puff(level, Fx.dust(i % 2 == 0 ? Fx.EMBER : Fx.CYAN, 1), pos[0].add(Math.cos(a) * 0.8, 0, Math.sin(a) * 0.8), 1, 0, 0);
-				}
-				for (LivingEntity e : Fx.near(p, level, pos[0], 1.6)) if ((returning[0] ? back : out).add(e.getUUID())) Fx.hurt(p, e, 9);
-				if (t % 4 == 0) Fx.sound(level, pos[0], "entity.player.attack.sweep", 0.4f, 1.9f);
-				return !returning[0] || pos[0].distanceToSqr(home) > 2.5;
-			});
-			return 45;
+		if (item == ModItems.TWILIGHT_CHAKRAM) return ChakramEntity.use(p);
+		if (item == ModItems.SOVEREIGN_HEART) {
+			Fx.effect(p, MobEffects.STRENGTH, 1200, 2);
+			Fx.effect(p, MobEffects.RESISTANCE, 1200, 1);
+			Fx.effect(p, MobEffects.REGENERATION, 1200, 1);
+			Fx.sound(level, start, "entity.warden.heartbeat", 2, 0.7f);
+			wave(level, start, Fx.EMBER, 5);
+			return 2400;
 		}
 		return 0;
 	}

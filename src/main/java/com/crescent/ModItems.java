@@ -18,9 +18,11 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.BowItem;
+import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.item.ToolMaterial;
@@ -36,9 +38,16 @@ public final class ModItems {
 				"raw_axolotl", "axolotl_ingot", "starforged_ingot", "axolotl_upgrade_smithing_template", "starforged_upgrade_smithing_template",
 				"crescent_shard", "crescent_dust", "shimmering_fleece", "shadow_pelt", "phase_silk")) reg(name, Item::new, new Item.Properties());
 		reg("eclipse_core", Item::new, new Item.Properties().rarity(Rarity.RARE).fireResistant());
+		reg("moonwater_bucket", p -> new BucketItem(Moonwater.FLUID, p), new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1));
 	}
 
 	public static final Item CRESCENT_SHARD = ALL.get("crescent_shard"), SHIMMERING_FLEECE = ALL.get("shimmering_fleece");
+	public static final Item CRESCENT_GUIDE = reg("crescent_guide", GuideItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)
+			.component(DataComponents.LORE, lore("Right-click to read")));
+	public static final Item ECLIPSE_SIGIL = reg("eclipse_sigil", SigilItem::new, new Item.Properties().stacksTo(16).rarity(Rarity.EPIC).fireResistant()
+			.component(DataComponents.LORE, lore("Use on open ground in the Crescent Dimension to call its ruler")));
+	public static final Item SOVEREIGN_HEART = reg("sovereign_heart", Item::new, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant()
+			.component(DataComponents.LORE, lore("Right-click: one minute of Strength, Resistance and Regeneration")));
 
 	// name, total damage, attack speed, durability, repair material, what it does
 	public static final Item TIDAL_FANG_SWORD = weapon("tidal_fang_sword", 14, 1.6f, 2800, "axolotl", "Every 3rd hit: tidal wave and healing");
@@ -54,7 +63,7 @@ public final class ModItems {
 	public static final Item STARCALLER_STAFF = weapon("starcaller_staff", 7, 1.6f, 1600, "celestite", "Right-click: call down a meteor shower");
 	public static final Item AURORA_BLADE = weapon("aurora_blade", 16, 1.7f, 4000, "starforged", "Right-click: aurora beam. Hits grant a random blessing");
 	public static final Item GRAVITY_MAUL = weapon("gravity_maul", 19, 0.7f, 3200, "eclipse", "Right-click: open a black hole that collapses");
-	public static final Item TWILIGHT_CHAKRAM = weapon("twilight_chakram", 10, 2.0f, 1900, "crystalline", "Right-click: throw it. It always comes back");
+	public static final Item TWILIGHT_CHAKRAM = weapon("twilight_chakram", 10, 2.0f, 1900, "crystalline", "Throw: ricochets off blocks. Distance and bounces add damage. Sneak: Twilight Storm, or jump to your disc");
 	public static final Item BUBBLE_STREAM_BOW = bow("bubble_stream_bow", "axolotl", "Arrows trap targets in rising bubbles");
 	public static final Item LUNAR_PHASE_BOW = bow("lunar_phase_bow", "crystalline", "Arrows home in and hit harder near a full moon");
 

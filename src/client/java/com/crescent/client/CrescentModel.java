@@ -10,6 +10,7 @@ import net.minecraft.util.Mth;
 public class CrescentModel extends EntityModel<CrescentRenderState> {
 	private final String kind;
 	private final Map<String, ModelPart> parts = new HashMap<>();
+	private final SovereignAnim sovereign;
 
 	public CrescentModel(ModelPart root, String name) {
 		super(root);
@@ -19,6 +20,8 @@ public class CrescentModel extends EntityModel<CrescentRenderState> {
 			ModelPart parent = bone.parent().isEmpty() ? root : parts.get(bone.parent());
 			parts.put(bone.name(), parent.getChild(bone.name()));
 		}
+		parts.put("root", root);
+		this.sovereign = kind.equals("sovereign") ? new SovereignAnim(parts) : null;
 	}
 
 	private void x(String part, float v) { ModelPart p = parts.get(part); if (p != null) p.xRot += v; }
@@ -29,6 +32,7 @@ public class CrescentModel extends EntityModel<CrescentRenderState> {
 	@Override
 	public void setupAnim(CrescentRenderState s) {
 		super.setupAnim(s);
+		if (sovereign != null) { sovereign.apply(s); return; }
 		float t = s.ageInTicks, walk = s.walkAnimationPos * 0.6662F, speed = Math.min(1, s.walkAnimationSpeed * 1.3F);
 		float swing = Mth.cos(walk) * 0.95F * speed, breathe = Mth.sin(t * 0.07F), hit = Mth.sin(s.attack * Mth.PI);
 		if (!kind.equals("flyer") && !kind.equals("fish")) {
@@ -42,7 +46,7 @@ public class CrescentModel extends EntityModel<CrescentRenderState> {
 				x("neck", breathe * 0.03F + swing * 0.08F);
 				y("tail", Mth.sin(t * 0.13F) * 0.3F); y("tail2", Mth.sin(t * 0.13F - 0.8F) * 0.4F); x("tail", breathe * 0.08F);
 				z("ear_l", Mth.sin(t * 0.21F) * 0.09F); z("ear_r", -Mth.sin(t * 0.21F + 1) * 0.09F);
-				x("jaw", -hit * 0.7F - (s.angry ? 0.18F + breathe * 0.06F : 0)); x("head", hit * 0.5F); x("body", -hit * 0.12F);
+				x("jaw", hit * 0.7F + (s.angry ? 0.18F + breathe * 0.06F : 0)); x("head", hit * 0.5F); x("body", -hit * 0.12F);
 				if (s.angry) for (int i = 0; i < 6; i++) x("spine" + i, Mth.sin(t * 0.5F + i) * 0.12F);
 			}
 			case "biped" -> {
@@ -51,7 +55,7 @@ public class CrescentModel extends EntityModel<CrescentRenderState> {
 				z("arm_r", 0.05F + breathe * 0.03F); z("arm_l", -0.05F - breathe * 0.03F);
 				y("body", swing * 0.06F); x("body", hit * 0.22F);
 				x("cape", 0.10F + speed * 0.45F + breathe * 0.04F);
-				x("jaw", -hit * 0.5F - Math.max(0, breathe) * 0.06F);
+				x("jaw", hit * 0.5F + Math.max(0, breathe) * 0.06F);
 				x("hood", breathe * 0.03F);
 				for (int i = 0; i < 4; i++) z("cap" + i, Mth.sin(t * 0.09F + i * 1.7F) * 0.05F);
 				for (int i = 0; i < 9; i++) up("halo" + i, Mth.sin(t * 0.08F + i * 0.7F) * 0.5F);

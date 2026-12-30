@@ -1,5 +1,5 @@
 {
- "default_fluid": "minecraft:water",
+ "default_fluid": "crescent:moonwater",
  "disable_mob_generation": false,
  "legacy_random_source": false,
  "material_rule": "crescent:crescent",
@@ -17,6 +17,6 @@
   "temperature": "crescent:temperature",
   "vegetation": "crescent:vegetation"
  },
- "sea_level": 54,
+ "sea_level": 62,
  "spawn_target": []
 }
