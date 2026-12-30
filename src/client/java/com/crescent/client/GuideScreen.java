@@ -117,7 +117,6 @@ public class GuideScreen extends Screen {
 
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor g) {
-		extractBackground(g);
 		hover.clear();
 		// a night-blue book with a gold border
 		g.fill(x - 3, y - 3, x + w + 3, y + h + 3, 0xFF0A0720);
