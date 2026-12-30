@@ -164,7 +164,7 @@ public class GuideScreen extends Screen {
 
 		String count = "Page " + (page + 1) + " of " + all.get(chapter).pages().size();
 		g.text(font, count, left + (room - font.width(count)) / 2, y + h - 18, SOFT, false);
-		renderables.forEach(r -> r.extractRenderState(g));
+		super.extractRenderState(g);
 		int mx = g.mouseX(), my = g.mouseY();
 		for (Object[] s : hover) {
 			int sx = (int) s[1], sy = (int) s[2];

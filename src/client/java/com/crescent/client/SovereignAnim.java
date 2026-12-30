@@ -23,7 +23,7 @@ final class SovereignAnim {
 
 	/** 0 before a, 1 after b, smooth between. */
 	private static float ease(float t, float a, float b) {
-		float k = Mth.clamp((t - a) / (b - a), 0, 1);
+		float k = Math.clamp((t - a) / (b - a), 0, 1);
 		return k * k * (3 - 2 * k);
 	}
 

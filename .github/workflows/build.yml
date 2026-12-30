@@ -13,7 +13,7 @@ jobs:
       - run: |
           chmod +x gradlew; ./gradlew compileGametestJava --no-daemon 2>&1 | tee c.log || true
           CP=$(find ~/.gradle .gradle -name '*.jar' | grep -iE 'minecraft|renderpearl|blaze3d' | grep -v sources | tr '\n' ':')
-          for c in net.minecraft.world.level.material.FlowingFluid net.minecraft.world.level.material.WaterFluid net.minecraft.world.level.block.LiquidBlock net.minecraft.world.item.BucketItem net.minecraft.world.entity.projectile.Projectile net.minecraft.client.gui.GuiGraphicsExtractor net.minecraft.client.gui.screens.Screen net.minecraft.client.renderer.entity.LivingEntityRenderer net.minecraft.client.renderer.item.ItemStackRenderState net.minecraft.client.renderer.item.ItemModelResolver net.minecraft.world.entity.item.FallingBlockEntity net.minecraft.world.entity.LivingEntity net.minecraft.world.entity.Entity net.minecraft.client.gui.Gui net.minecraft.world.item.Item net.minecraft.world.entity.player.Inventory; do echo "PEEK ## $c"; javap -protected -cp "$CP" "$c" 2>&1 | grep -vE 'Compiled from|Codec|Logger|lambda' | sed 's/^/PEEK /'; done
+          for c in ; do echo "PEEK ## $c"; javap -protected -cp "$CP" "$c" 2>&1 | grep -vE 'Compiled from|Codec|Logger|lambda' | sed 's/^/PEEK /'; done
           grep -q 'BUILD SUCCESSFUL' c.log
       - run: |
           sudo apt-get update -q; sudo apt-get install -yq mesa-vulkan-drivers imagemagick >/dev/null

@@ -1,6 +1,14 @@
-# Crescent Dimension 2.0
+# Crescent Dimension 2.1
 
-A Fabric mod for Minecraft Java 26.4 and 26.4.1. It adds a moonlit dimension with its own sky shader, 4 biomes, 11 creatures (including a boss), 5 armor sets and 16 weapons.
+A Fabric mod for Minecraft Java 26.4 and 26.4.1. It adds a moonlit dimension with its own sky shader, 4 biomes, 12 creatures (including two bosses), 5 armor sets, 16 weapons and an in-game guide book.
+
+## New in 2.1
+
+- **Safe arrival:** no hostile creature appears within 150 blocks of a gate, or of the place where a player last arrived or respawned. Beyond that, there are at most a few at a time.
+- **Moonwater:** the special glowing water. It fills seas, pools and waterfalls, heals you and lets you breathe.
+- **The Eclipse Sovereign:** a main boss with 82 moving joints and attacks that break the land.
+- **Twilight Chakram:** ricochets, homes in, and hits harder with distance and bounces. No long cooldown.
+- **Crescent Guide:** every player gets this book the first time they join a world.
 
 ## What you need
 
@@ -51,10 +59,11 @@ Check that you see a ringed moon, a moving aurora and floating islands.
 /item replace entity @s weapon.mainhand with crescent:gravity_maul
 ```
 
-**5. Fight the boss.** Stand on open ground.
+**5. Fight the main boss.** Go somewhere you don't mind being destroyed. Use the sigil on open ground.
 ```
-/summon crescent:crescent_warden ~ ~ ~8
+/give @s crescent:eclipse_sigil
 ```
+It won't answer in Peaceful difficulty or outside the Crescent Dimension.
 
 **6. Go home.**
 ```
@@ -90,6 +99,25 @@ Place a moon shrine, which has a loot chest, where you're standing:
 /place feature crescent:moon_shrine
 ```
 
+## Test the moonwater
+
+```
+/give @s crescent:moonwater_bucket
+```
+Pour it out in Survival, take some damage, then stand in it. You should heal about half a heart a second. An empty bucket picks it up again.
+
+Only land that hasn't been explored yet gets the new seas, pools and waterfalls. In an old world, travel to new areas or start a new world.
+
+## Test the safe zone
+
+Enter the dimension in Survival with `/difficulty normal`, and wait. Nothing hostile should appear. Then travel more than 150 blocks away, and a few hostile creatures should start to turn up.
+
+Creatures from spawn eggs and `/summon` are left alone while you're there, so you can still test them in the safe zone. The next time a player arrives, the zone is cleared again. Bosses you summon and creatures with name tags stay.
+
+## Test the guide
+
+Join a new world. The book should be in your inventory. Hold it and right-click. Hover over any recipe item to see its name. If you lose it, craft one from a Book and Raw Crystalline, or use `/give @s crescent:crescent_guide`.
+
 ## Test the creatures
 
 Use the spawn eggs, or `/summon crescent:<name>`:
@@ -99,8 +127,8 @@ Use the spawn eggs, or `/summon crescent:<name>`:
 | `moon_grazer` | `eclipse_stag` | `umbral_stalker` |
 | `lunar_moth` | | `spore_hulk` |
 | `glimmer_fin` (put it in water) | | `rift_weaver` |
-| `pebble_shell` | | `crescent_warden` (boss) |
-| `crescent_wisp` | | |
+| `pebble_shell` | | `crescent_warden` (mini-boss) |
+| `crescent_wisp` | | `eclipse_sovereign` (main boss) |
 | `dusk_kin` (trader) | | |
 
 Hostile creatures vanish if the difficulty is Peaceful. Use `/difficulty normal`.
@@ -111,10 +139,31 @@ Hostile creatures vanish if the difficulty is Peaceful. Use `/difficulty normal`
 /give @s crescent:shimmering_fleece 64
 ```
 
-**The boss** slams the ground, calls down falling stars, and summons 3 Umbral Stalkers at half health. To skip to that part:
+**The Crescent Warden** slams the ground, calls down falling stars, and summons 3 Umbral Stalkers at half health. To skip to that part:
 ```
 /damage @e[type=crescent:crescent_warden,limit=1,sort=nearest] 220 minecraft:generic_kill
 ```
+
+**The Eclipse Sovereign** has 1000 health and takes at most 30 damage from one hit (before its armor), so it can't be killed in a few blows. It changes phase at two thirds and one third of its health.
+
+| What you see | Attack | How to avoid it |
+|---|---|---|
+| One arm drawn back | Claw sweep | Get behind it |
+| Both arms raised | Ground slam, leaves a crater | Run out of the ring |
+| Head back, glowing mouth | Eclipse breath | Run sideways or behind it |
+| Tail pulled in | Tail spin | Back away |
+| One foot lifted | The ground splits in a line | Step sideways |
+| Crouch, wings up | Leaps onto you | Keep moving |
+| Wings spread, roaring | Meteors | Keep moving, watch the rings |
+
+To jump to its last phase, then to finish it:
+```
+/damage @e[type=crescent:eclipse_sovereign,limit=1,sort=nearest] 700 minecraft:generic_kill
+/kill @e[type=crescent:eclipse_sovereign]
+```
+To keep it from breaking blocks: `/gamerule minecraft:mob_griefing false`
+
+It never breaks gates, chests, obsidian or bedrock. It drops the Sovereign's Heart: right-click it for a minute of Strength, Resistance and Regeneration.
 
 ## Test the weapons
 
@@ -135,7 +184,9 @@ Get any of them with `/give @s crescent:<name>`. Hits only trigger a power when 
 | `starcaller_staff` | Right-click a spot | Meteor shower | 10 s |
 | `aurora_blade` | Right-click | Aurora beam. Hits can give you a blessing | 3.5 s |
 | `gravity_maul` | Right-click | Black hole that collapses | 13 s |
-| `twilight_chakram` | Right-click | Flies out and comes back | 2 s |
+| `twilight_chakram` | Right-click, again and again | Bounces off blocks up to 12 times, turns toward hostile mobs after each bounce, then returns. The bar above your hotbar shows damage, distance and ricochets | 0.2 s |
+| | Sneak + right-click with a disc in the air | Jump to the disc and cut everything around you | 0.4 s |
+| | Sneak + right-click with none in the air | Twilight Storm: eight discs | 0.6 s |
 | `bubble_stream_bow` | Shoot a mob | Traps it in rising bubbles | - |
 | `lunar_phase_bow` | Shoot a hostile mob | Arrow homes in, then a moonbeam strikes | - |
 
@@ -171,8 +222,9 @@ They turn on by themselves in the Crescent Dimension. Press **K** to switch betw
 | Axolotl Geode | Y 6 to 48 | Diamond |
 | Eclipse | Y 4 to 34 | Diamond |
 
-4. Find a **moon shrine** or beat the **Crescent Warden** for smithing templates.
+4. Find a **moon shrine** or beat the **Crescent Warden** for smithing templates and Eclipse Cores.
 5. Upgrade Netherite armor to Axolotl, then Axolotl to Starforged, in a smithing table.
+6. Craft an **Eclipse Sigil** (4 Eclipse Ingots, 2 Eclipse Cores, 2 Phase Silk, 1 Lunar Crystal) and face the **Eclipse Sovereign**.
 
 ## If something goes wrong
 
