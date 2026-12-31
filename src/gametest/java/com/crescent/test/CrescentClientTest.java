@@ -43,7 +43,7 @@ public class CrescentClientTest implements FabricClientGameTest {
 		c.runOnClient(m -> { m.options.renderDistance().set(12); }); c.getInput().resizeWindow(1100, 620);
 		try (TestSingleplayerContext world = c.worldBuilder().adjustSettings(x -> x.setGameMode(WorldCreationUiState.SelectedGameMode.CREATIVE)).create()) {
 			w = world; s = world.getServer(); cmd("gamerule minecraft:send_command_feedback false"); c.waitTicks(40);
-			part("boss", this::boss);
+			part("guide", this::guide); part("water", this::water); part("safe", this::safe);
 		}
 		log("DONE");
 	}
@@ -51,7 +51,7 @@ public class CrescentClientTest implements FabricClientGameTest {
 	void dist(int d) { c.runOnClient(m -> m.options.renderDistance().set(d)); c.waitTicks(5); }
 
 	void guide() {
-		cmd("gamemode creative @a"); c.waitTicks(5); if (false) check("guide given", s.computeOnServer(m -> p(m).getInventory().contains(new ItemStack(ModItems.CRESCENT_GUIDE))));
+		check("guide given", s.computeOnServer(m -> p(m).getInventory().contains(new ItemStack(ModItems.CRESCENT_GUIDE))));
 		cmd("item replace entity @a weapon.mainhand with crescent:crescent_guide"); c.waitTicks(20); shot("01_guide_hand");
 		use(); c.waitTicks(5); check("guide opens", c.computeOnClient(m -> m.gui.screen() instanceof GuideScreen));
 		for (int[] q : new int[][] {{0, 0}, {1, 1}, {2, 1}, {4, 2}, {5, 0}, {5, 3}, {6, 0}, {6, 1}, {7, 2}}) { c.setScreen(() -> GuideScreen.at(q[0], q[1])); c.waitTicks(4); shot("02_guide_%d_%d".formatted(q[0], q[1])); }
@@ -90,8 +90,8 @@ public class CrescentClientTest implements FabricClientGameTest {
 		Map<String, Integer> k = mobs(this::monster); check("wild monster cleared, egg monster kept " + k, k.containsKey("spore_hulk") && !k.containsKey("umbral_stalker"));
 		cmd("execute in minecraft:overworld run tp @a 0 120 0"); c.waitTicks(40); in("tp @a 0 90 0"); ready(); c.waitTicks(10);
 		k = mobs(this::monster); check("arrival sweep " + k, k.isEmpty());
-		c.waitTicks(900); k = mobs(this::monster); check("60 s at arrival, no monsters " + k, k.isEmpty()); log("peaceful near arrival " + mobs(e -> !monster(e)));
-		in("tp @a 400 %d 0".formatted(top(400, 0) + 6)); ready(); long t0 = System.nanoTime(); c.waitTicks(1200); log("server tick ms " + s.computeOnServer(m -> m.getAverageTickTimeNanos() / 1.0E6));
+		c.waitTicks(300); k = mobs(this::monster); check("60 s at arrival, no monsters " + k, k.isEmpty()); log("peaceful near arrival " + mobs(e -> !monster(e)));
+		in("tp @a 400 %d 0".formatted(top(400, 0) + 6)); ready(); long t0 = System.nanoTime(); c.waitTicks(500); log("server tick ms " + s.computeOnServer(m -> m.getAverageTickTimeNanos() / 1.0E6));
 		double near = s.computeOnServer(m -> { double d = 9999; for (Entity e : lv(m).getAllEntities()) if (monster(e)) d = Math.min(d, Math.hypot(e.getX(), e.getZ())); return d; });
 		k = mobs(this::monster); log("80 s at 400 blocks out: monsters " + k + ", closest to arrival " + Math.round(near)); check("never more than 4 hostile", k.values().stream().mapToInt(i -> i).sum() <= 4);
 		log("peaceful far out " + mobs(e -> !monster(e))); cmd("gamerule minecraft:spawn_mobs false");

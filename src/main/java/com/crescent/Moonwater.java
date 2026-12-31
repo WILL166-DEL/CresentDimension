@@ -21,6 +21,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.material.FogType;
 import net.minecraft.world.level.material.WaterFluid;
 
 /** The special water of the Crescent Dimension: it glows, heals, and lets players breathe below the surface. */
@@ -34,6 +35,7 @@ public final class Moonwater extends WaterFluid {
 
 	private Moonwater() {
 		super(Properties.of().bucketItem(BUCKET).soundEvent(SoundEvents.BUCKET_FILL).explosionResistance(100).dripParticle(ParticleTypes.DRIPPING_WATER)
+				.fogType(FogType.WATER).fallDistanceMultiplier(0).pathfindable()
 				.canDrownIn().allowSprintingIn().supportsBoats().allowMovingDown().itemEntityMovementMultiplier(0.99).drag(0.8F));
 	}
 
