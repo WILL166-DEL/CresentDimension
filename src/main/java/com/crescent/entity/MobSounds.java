@@ -20,6 +20,7 @@ final class MobSounds {
 			case "umbral_stalker" -> "entity.wolf";
 			case "spore_hulk" -> "entity.ravager";
 			case "crescent_warden" -> "entity.warden";
+			case "eclipse_sovereign" -> "entity.ender_dragon";
 			default -> "entity.cod";
 		};
 		if (kind.equals("ambient")) {

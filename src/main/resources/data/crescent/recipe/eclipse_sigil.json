@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ICI",
+  "PLP",
+  "ICI"
+ ],
+ "key": {
+  "I": "crescent:eclipse_ingot",
+  "C": "crescent:eclipse_core",
+  "P": "crescent:phase_silk",
+  "L": "crescent:lunar_crystal"
+ },
+ "result": {
+  "id": "crescent:eclipse_sigil",
+  "count": 1
+ }
+}

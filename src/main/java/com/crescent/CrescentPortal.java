@@ -103,6 +103,7 @@ public final class CrescentPortal {
 		}
 		Vec3 target = findOrBuild(to, p.blockPosition());
 		Fx.sound(from, p.position(), "block.portal.travel", 0.25f, 1.5f);
+		if (!leaving) CrescentData.get(to.getServer()).addGate(BlockPos.containing(target));
 		p.teleportTo(to, target.x, target.y, target.z, Set.of(), p.getYRot(), p.getXRot(), true);
 		p.resetFallDistance();
 		Fx.effect(p, MobEffects.SLOW_FALLING, 60, 0);
