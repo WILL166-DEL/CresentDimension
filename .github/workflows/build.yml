@@ -14,7 +14,7 @@ jobs:
           chmod +x gradlew; ./gradlew compileGametestJava --no-daemon 2>&1 | tee c.log || true
           CP=$(find ~/.gradle .gradle -name '*.jar' | grep -iE 'minecraft|renderpearl|blaze3d' | grep -v sources | tr '\n' ':')
           for c in ; do echo "PEEK ## $c"; javap -protected -cp "$CP" "$c" 2>&1 | grep -vE 'Compiled from|Codec|Logger|lambda' | sed 's/^/PEEK /'; done
-          javap -c -p -cp "$CP" net.minecraft.client.Camera | grep -A40 'getFluidInCamera()' | sed 's/^/PEEK /' | head -60
+          for c in net.minecraft.client.Camera 'net.minecraft.world.level.material.Fluid$Properties' net.minecraft.client.renderer.fog.FogRenderer net.minecraft.client.renderer.fog.environment.WaterFogEnvironment; do echo "PEEK ## $c"; javap -p -cp "$CP" "$c" 2>&1 | sed 's/^/PEEK /'; done
           grep -q 'BUILD SUCCESSFUL' c.log
       - run: |
           sudo apt-get update -q; sudo apt-get install -yq mesa-vulkan-drivers imagemagick >/dev/null

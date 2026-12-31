@@ -43,7 +43,7 @@ public class CrescentClientTest implements FabricClientGameTest {
 		c.runOnClient(m -> { m.options.renderDistance().set(12); }); c.getInput().resizeWindow(1100, 620);
 		try (TestSingleplayerContext world = c.worldBuilder().adjustSettings(x -> x.setGameMode(WorldCreationUiState.SelectedGameMode.CREATIVE)).create()) {
 			w = world; s = world.getServer(); cmd("gamerule minecraft:send_command_feedback false"); c.waitTicks(40);
-			part("boss", this::boss); part("guide", this::guide);
+			part("boss", this::boss);
 		}
 		log("DONE");
 	}
@@ -133,8 +133,12 @@ public class CrescentClientTest implements FabricClientGameTest {
 		cmd("gamemode survival @a"); cmd("effect clear @a"); cmd("effect give @a minecraft:resistance infinite 3 true"); in("execute at @e[type=crescent:eclipse_sovereign,limit=1] run tp @a ~ ~3 ~-14 0 0"); EclipseSovereign[] b0 = new EclipseSovereign[1]; s.runOnServer(m -> { for (Entity e : lv(m).getAllEntities()) if (e instanceof EclipseSovereign b) b0[0] = b; });
 		for (int i = 0; i < 48; i++) { c.waitTicks(10); if (i == 9 || i == 19 || i == 29) shot("40_fight_" + i); log("trace " + s.computeOnServer(m -> { EclipseSovereign b = b0[0]; ServerPlayer q = p(m); return b.move() + " " + b.position() + " v" + b.getDeltaMovement() + " hp " + b.getHealth() + " removed " + b.getRemovalReason() + " player " + q.position() + " hp " + q.getHealth(); })); if (s.computeOnServer(m -> p(m).getHealth() <= 8)) cmd("effect give @a minecraft:instant_health 1 3 true"); }
 		log("fight: player hp " + s.computeOnServer(m -> p(m).getHealth() + " alive " + p(m).isAlive()) + " boss hp " + hp(ModEntities.ECLIPSE_SOVEREIGN));
+		cmd("effect clear @a"); cmd("kill @a"); for (int k = 0; k < 24; k++) { c.waitTicks(15); log("after death " + s.computeOnServer(m -> { EclipseSovereign b = b0[0]; return b.move() + " " + b.position() + " hp " + b.getHealth() + " removed " + b.getRemovalReason() + " alive " + b.isAlive() + " player " + p(m).isAlive(); })); }
+		check("boss survives the player's death", s.computeOnServer(m -> b0[0].isAlive() && !b0[0].isRemoved()));
+		c.runOnClient(m -> m.player.respawn()); c.waitTicks(20); c.setScreen(() -> null);
+		log("respawned in " + s.computeOnServer(m -> p(m).level().dimension().toString())); in("tp @a ~ 120 ~"); c.waitTicks(10); s.runOnServer(m -> { if (!b0[0].isRemoved()) p(m).teleportTo(lv(m), b0[0].getX(), b0[0].getY() + 14, b0[0].getZ() - 4, java.util.Set.of(), 0, 40, true); }); ready();
 		cmd("gamemode spectator @a"); in("damage @e[type=crescent:eclipse_sovereign,limit=1] 400 minecraft:generic_kill"); c.waitTicks(100); log("phase " + s.computeOnServer(m -> { for (Entity e : lv(m).getAllEntities()) if (e instanceof EclipseSovereign b) return b.phase() + " hp " + b.getHealth(); return "?"; }));
-		in("execute at @e[type=crescent:eclipse_sovereign,limit=1] run tp @a ~13 ~6 ~-11 50 10"); c.waitTicks(3); in("kill @e[type=crescent:eclipse_sovereign]"); c.waitTicks(15); shot("42_death_a"); c.waitTicks(55); shot("43_death_b"); c.waitTicks(50);
+		in("execute at @e[type=crescent:eclipse_sovereign,limit=1] run tp @a ~ ~9 ~-11 0 28"); c.waitTicks(3); in("kill @e[type=crescent:eclipse_sovereign]"); c.waitTicks(15); shot("42_death_a"); c.waitTicks(55); shot("43_death_b"); c.waitTicks(50);
 		check("boss gone, loot: " + s.computeOnServer(m -> { StringBuilder b = new StringBuilder(); for (Entity e : lv(m).getAllEntities()) if (e instanceof ItemEntity i && i.getItem().toString().contains("crescent")) b.append(i.getItem()).append(", "); return b.toString(); }), hp(ModEntities.ECLIPSE_SOVEREIGN) < 0);
 	}
 }
