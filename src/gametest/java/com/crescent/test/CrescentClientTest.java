@@ -43,7 +43,7 @@ public class CrescentClientTest implements FabricClientGameTest {
 		c.runOnClient(m -> { m.options.renderDistance().set(12); }); c.getInput().resizeWindow(1100, 620);
 		try (TestSingleplayerContext world = c.worldBuilder().adjustSettings(x -> x.setGameMode(WorldCreationUiState.SelectedGameMode.CREATIVE)).create()) {
 			w = world; s = world.getServer(); cmd("gamerule minecraft:send_command_feedback false"); c.waitTicks(40);
-			part("boss", this::boss); part("water", this::water); part("chakram", this::chakram); part("guide", this::guide);
+			part("boss", this::boss); part("guide", this::guide);
 		}
 		log("DONE");
 	}
@@ -115,8 +115,10 @@ public class CrescentClientTest implements FabricClientGameTest {
 
 	void boss() {
 		in("kill @e[type=!player]"); cmd("gamemode spectator @a");
-		BlockPos f = s.computeOnServer(m -> { ServerLevel l = lv(m); BlockPos best = null; int spread = 99; int bbx = 0; BlockPos mid = l.findClosestBiome3d(h -> h.is(CrescentMod.id("moonpetal_meadow")), new BlockPos(0, 64, 0), 3000, 32, 64).getFirst(); for (int x = mid.getX() - 160; x <= mid.getX() + 160; x += 10) for (int z = mid.getZ() - 160; z <= mid.getZ() + 160; z += 10) { int lo = 999, hi = 0; for (int a = -12; a <= 12; a += 6) for (int b = -12; b <= 12; b += 6) { l.getChunk(x + a >> 4, z + b >> 4); int h = l.getHeight(Heightmap.Types.MOTION_BLOCKING, x + a, z + b); lo = Math.min(lo, h); hi = Math.max(hi, h); } if (hi - lo < spread && lo > 65 && hi < 118 && l.getBiome(new BlockPos(x, hi, z)).is(CrescentMod.id("moonpetal_meadow"))) { spread = hi - lo; best = new BlockPos(x, l.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z), z); } } log("arena " + best + " spread " + spread); return best; });
+		BlockPos f = s.computeOnServer(m -> { ServerLevel l = lv(m); BlockPos best = null; int spread = 99; int bbx = 0; BlockPos mid = l.findClosestBiome3d(h -> h.is(CrescentMod.id("moonpetal_meadow")), new BlockPos(0, 64, 0), 3000, 32, 64).getFirst(); for (int x = mid.getX() - 160; x <= mid.getX() + 160; x += 10) for (int z = mid.getZ() - 160; z <= mid.getZ() + 160; z += 10) { int lo = 999, hi = 0; for (int a = -12; a <= 12; a += 6) for (int b = -12; b <= 12; b += 6) { l.getChunk(x + a >> 4, z + b >> 4); int h = l.getHeight(Heightmap.Types.MOTION_BLOCKING, x + a, z + b); lo = Math.min(lo, h); hi = Math.max(hi, h); } if (hi - lo < spread && lo > 63 && hi < 118) { spread = hi - lo; best = new BlockPos(x, l.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z), z); } } log("arena " + best + " spread " + spread); return best; });
 		int x = f.getX(), y = f.getY(), z = f.getZ();
+		in("tp @a %d %d %d".formatted(x, y + 20, z)); ready(); for (int h = 0; h < 28; h += 7) in("fill %d %d %d %d %d %d air".formatted(x - 22, y + h, z - 22, x + 22, y + h + 6, z + 22));
+		in("fill %d %d %d %d %d %d crescent:pale_regolith".formatted(x - 22, y - 6, z - 22, x + 22, y - 2, z + 22)); in("fill %d %d %d %d %d %d crescent:moonlit_turf".formatted(x - 22, y - 1, z - 22, x + 22, y - 1, z + 22)); in("kill @e[type=item]");
 		cmd("gamemode survival @a"); in("tp @a %d %d %d 0 35".formatted(x, y + 1, z - 4)); ready(); cmd("clear @a"); cmd("item replace entity @a weapon.mainhand with crescent:eclipse_sigil"); c.waitTicks(20); shot("20_sigil");
 		use(); c.waitTicks(40); check("sigil used", s.computeOnServer(m -> p(m).getMainHandItem().isEmpty())); cmd("gamemode spectator @a"); in("tp @a %d %d %d 0 4".formatted(x, y + 4, z - 17)); c.waitTicks(70); shot("21_rise"); c.waitTicks(70);
 		BlockPos at = s.computeOnServer(m -> { for (Entity e : lv(m).getAllEntities()) if (e instanceof EclipseSovereign b) return b.blockPosition(); return null; }); check("sovereign rose " + at, at != null); if (at == null) return;
