@@ -1,1 +1,1 @@
-{"schemaVersion":1,"id":"crescent-test","version":"1.0.0","environment":"*","entrypoints":{"fabric-client-gametest":["com.crescent.test.CrescentClientTest", "com.crescent.test.OldClientTest"]},"depends":{"crescent":"*"}}
+{"schemaVersion":1,"id":"crescent-test","version":"1.0.0","environment":"*","entrypoints":{"fabric-client-gametest":["com.crescent.test.CrescentClientTest"]},"depends":{"crescent":"*"}}

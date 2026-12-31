@@ -2,6 +2,7 @@ package com.crescent.client;
 
 import com.crescent.CrescentMod;
 import com.crescent.CrescentPortal;
+import com.crescent.Moonwater;
 import com.crescent.mixin.GameRendererInvoker;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
@@ -17,6 +18,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BindGroupLayouts;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.effect.MobEffects;
 
@@ -64,6 +66,8 @@ public final class CrescentShaders {
 		if (mode == Mode.OFF || !here(client)) return;
 		// Blindness and darkness should hide the sky too.
 		if (client.player != null && (client.player.hasEffect(MobEffects.BLINDNESS) || client.player.hasEffect(MobEffects.DARKNESS))) return;
+		// Below the surface, the deep blue of the water takes over.
+		if (client.player != null && client.level.getFluidState(BlockPos.containing(client.player.getEyePosition())).is(Moonwater.TAG)) return;
 		float r = context.levelState().cameraRenderState.depthFar * 0.55f;
 		PoseStack pose = context.poseStack();
 		context.submitNodeCollector().submitCustomGeometry(pose, SKY, (entry, buffer) -> {

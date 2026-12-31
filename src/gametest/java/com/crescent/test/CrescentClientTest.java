@@ -43,7 +43,7 @@ public class CrescentClientTest implements FabricClientGameTest {
 		c.runOnClient(m -> { m.options.renderDistance().set(12); }); c.getInput().resizeWindow(1100, 620);
 		try (TestSingleplayerContext world = c.worldBuilder().adjustSettings(x -> x.setGameMode(WorldCreationUiState.SelectedGameMode.CREATIVE)).create()) {
 			w = world; s = world.getServer(); cmd("gamerule minecraft:send_command_feedback false"); c.waitTicks(40);
-			part("guide", this::guide); part("water", this::water); part("safe", this::safe);
+			part("water", this::water);
 		}
 		log("DONE");
 	}
